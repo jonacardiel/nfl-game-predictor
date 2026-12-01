@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "current_week": 12,
+  "current_week": 13,
   "weeks": [
     {
       "week": 1,
@@ -48,7 +48,7 @@
     },
     {
       "week": 12,
-      "status": "upcoming"
+      "status": "final"
     },
     {
       "week": 13,
