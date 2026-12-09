@@ -65,64 +65,201 @@ function gameOutcome(game) {
   return { suCorrect, atsCorrect, push, actualMargin };
 }
 
-const MIN_SPARKLINE_POINTS = 4; // fewer points than this is just noise, not a trend
+const MIN_TREND_POINTS = 3; // fewer snapshots than this is just noise, not a trend
 
-function renderSparkline(gameId, homeColor, awayColor) {
-  const entries = historyData[gameId];
-  if (!entries || entries.length < MIN_SPARKLINE_POINTS) {
-    return `<div class="sparkline-empty">Not enough pre-game snapshots to chart movement (one is taken each weekly update).</div>`;
+function fmtDay(iso) {
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+// "DAL 70%" — whichever side the model favors at home win probability p.
+function favoredLabel(p, game) {
+  return p >= 0.5 ? `${game.home_team} ${Math.round(p * 100)}%` : `${game.away_team} ${Math.round((1 - p) * 100)}%`;
+}
+
+function trendEntries(game) {
+  return (historyData[game.game_id] || []).filter((e) => e.win_prob_home !== null && e.win_prob_home !== undefined);
+}
+
+// One-line summary above the chart: where the model started, where it is now, and how the Vegas line moved.
+function trendSummary(game) {
+  const entries = trendEntries(game);
+  if (entries.length < MIN_TREND_POINTS) return "";
+  const first = entries[0];
+  const last = entries[entries.length - 1];
+  const lines = entries.filter((e) => e.spread_line !== null && e.spread_line !== undefined);
+  const lineMove = lines.length
+    ? ` · Vegas line ${favoriteLine(lines[0].spread_line, game)} (${fmtDay(lines[0].date)})${
+        lines.length > 1 ? ` → ${favoriteLine(lines[lines.length - 1].spread_line, game)}` : ""}`
+    : "";
+  return `${favoredLabel(first.win_prob_home, game)} on ${fmtDay(first.date)} → ${favoredLabel(last.win_prob_home, game)} now${lineMove}`;
+}
+
+// The model's win probability for this game at every weekly snapshot. Drawn at the element's
+// real width (not a stretched viewBox) so text stays crisp. The area between the line and the
+// 50% toss-up line is filled in whichever team's color the model favored at that point.
+function drawTrend(el, game) {
+  const width = el.clientWidth;
+  if (!width) return; // collapsed: nothing to measure yet
+  const entries = trendEntries(game);
+  if (entries.length < MIN_TREND_POINTS) {
+    el.innerHTML = `<p class="trend-empty">Not enough pre-game snapshots to chart yet: one is taken each weekly update.</p>`;
+    return;
   }
 
-  const width = 400;
-  const height = 44;
-  const vals = entries.map((e) => e.win_prob_home).filter((v) => v !== null && v !== undefined);
-  if (vals.length < MIN_SPARKLINE_POINTS) {
-    return `<div class="sparkline-empty">Not enough pre-game snapshots to chart movement (one is taken each weekly update).</div>`;
+  const height = 168;
+  const m = { left: 70, right: 74, top: 12, bottom: 26 };
+  const days = entries.map((e) => new Date(`${e.date}T12:00:00`).getTime());
+  const span = days[days.length - 1] - days[0] || 1;
+  const x = (i) => m.left + ((days[i] - days[0]) / span) * (width - m.left - m.right);
+
+  const vals = entries.map((e) => e.win_prob_home);
+  const lo = Math.max(0, Math.min(...vals, 0.5) - 0.08);
+  const hi = Math.min(1, Math.max(...vals, 0.5) + 0.08);
+  const y = (v) => m.top + ((hi - v) / (hi - lo)) * (height - m.top - m.bottom);
+  const midY = y(0.5);
+
+  const home = game.home_color || "var(--good)";
+  const away = game.away_color || "var(--bad)";
+  const id = `trend-${game.game_id}`;
+  const line = entries.map((e, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(e.win_prob_home).toFixed(1)}`).join("");
+  const area = `${line}L${x(entries.length - 1).toFixed(1)},${midY.toFixed(1)}L${x(0).toFixed(1)},${midY.toFixed(1)}Z`;
+
+  // Gridlines every 10 points (5 when the range is tight), labeled with the favored side's share.
+  const step = hi - lo > 0.3 ? 0.1 : 0.05;
+  let grid = "";
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+    if (Math.abs(v - 0.5) < 1e-9) continue;
+    const gy = y(v).toFixed(1);
+    grid += `<line class="trend-grid" x1="${m.left}" x2="${width - m.right}" y1="${gy}" y2="${gy}"/>`;
+    grid += `<text class="trend-axis" x="${m.left - 9}" y="${gy}" dy="0.32em" text-anchor="end">${v > 0.5 ? game.home_team : game.away_team} ${Math.round(Math.max(v, 1 - v) * 100)}%</text>`;
   }
 
-  const min = Math.min(...vals, 0.3);
-  const max = Math.max(...vals, 0.7);
-  const range = max - min || 1;
-  const stepX = width / (entries.length - 1);
+  // Date ticks: first, last, and evenly spaced ones in between that don't collide.
+  let ticks = "";
+  let lastTickX = -Infinity;
+  entries.forEach((e, i) => {
+    const tx = x(i);
+    const isEnd = i === 0 || i === entries.length - 1;
+    if (!isEnd && (tx - lastTickX < 70 || x(entries.length - 1) - tx < 70)) return;
+    ticks += `<text class="trend-axis" x="${tx.toFixed(1)}" y="${height - 6}" text-anchor="middle">${fmtDay(e.date)}</text>`;
+    lastTickX = tx;
+  });
 
-  const yFor = (v) => height - ((v - min) / range) * height;
-  const points = entries.map((e, i) => ({ x: i * stepX, v: e.win_prob_home ?? 0.5 }));
+  const dots = entries.map((e, i) => {
+    const v = e.win_prob_home;
+    const isLast = i === entries.length - 1;
+    return `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="${isLast ? 5 : 3}" fill="${v >= 0.5 ? home : away}" class="trend-dot${isLast ? " is-last" : ""}"/>`;
+  }).join("");
 
-  // Home win prob is zero-sum with away's — a second line for "away" would just be
-  // this one mirrored, which shows no new information. Instead, color each segment
-  // by whoever's actually favored at that point: home's color above the 50% line,
-  // away's below it, splitting any segment that crosses the midline so the color
-  // change lands exactly where the favorite flips.
-  const home = homeColor || "var(--good)";
-  const away = awayColor || "var(--bad)";
-  const midY = yFor(0.5);
+  // Hover targets: a full-height column per snapshot with a native tooltip.
+  const hits = entries.map((e, i) => {
+    const left = i ? (x(i - 1) + x(i)) / 2 : m.left;
+    const right = i < entries.length - 1 ? (x(i) + x(i + 1)) / 2 : width - m.right;
+    const tip = `${fmtDay(e.date)}: ${favoredLabel(e.win_prob_home, game)}${e.spread_line !== null && e.spread_line !== undefined ? ` · line ${favoriteLine(e.spread_line, game)}` : ""}`;
+    return `<rect class="trend-hit" x="${left.toFixed(1)}" y="${m.top}" width="${Math.max(1, right - left).toFixed(1)}" height="${height - m.top - m.bottom}"><title>${tip}</title></rect>`;
+  }).join("");
 
-  let segments = "";
-  for (let i = 0; i < points.length - 1; i++) {
-    const a = points[i];
-    const b = points[i + 1];
-    const aIsHome = a.v >= 0.5;
-    const bIsHome = b.v >= 0.5;
-    const ay = yFor(a.v);
-    const by = yFor(b.v);
+  const last = entries[entries.length - 1];
+  const lastX = x(entries.length - 1);
+  const lastY = y(last.win_prob_home);
 
-    if (aIsHome === bIsHome) {
-      const color = aIsHome ? home : away;
-      segments += `<line x1="${a.x.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${color}" stroke-width="2" stroke-linecap="round" />`;
-    } else {
-      const t = (0.5 - a.v) / (b.v - a.v);
-      const crossX = a.x + t * (b.x - a.x);
-      segments += `<line x1="${a.x.toFixed(1)}" y1="${ay.toFixed(1)}" x2="${crossX.toFixed(1)}" y2="${midY.toFixed(1)}" stroke="${aIsHome ? home : away}" stroke-width="2" stroke-linecap="round" />`;
-      segments += `<line x1="${crossX.toFixed(1)}" y1="${midY.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${bIsHome ? home : away}" stroke-width="2" stroke-linecap="round" />`;
-    }
-  }
+  el.innerHTML = `
+    <svg width="${width}" height="${height}" role="img" aria-label="Model win probability by week: ${trendSummary(game)}">
+      <defs>
+        <clipPath id="${id}-above"><rect x="0" y="0" width="${width}" height="${midY.toFixed(1)}"/></clipPath>
+        <clipPath id="${id}-below"><rect x="0" y="${midY.toFixed(1)}" width="${width}" height="${height}"/></clipPath>
+      </defs>
+      ${grid}
+      <rect x="${m.left - 3}" y="${m.top}" width="3" height="${(midY - m.top).toFixed(1)}" fill="${home}"/>
+      <rect x="${m.left - 3}" y="${midY.toFixed(1)}" width="3" height="${(height - m.bottom - midY).toFixed(1)}" fill="${away}"/>
+      <line class="trend-mid" x1="${m.left}" x2="${width - m.right}" y1="${midY.toFixed(1)}" y2="${midY.toFixed(1)}"/>
+      <text class="trend-axis" x="${m.left - 9}" y="${midY.toFixed(1)}" dy="0.32em" text-anchor="end">50%</text>
+      <path d="${area}" fill="${home}" opacity="0.22" clip-path="url(#${id}-above)"/>
+      <path d="${area}" fill="${away}" opacity="0.22" clip-path="url(#${id}-below)"/>
+      <path d="${line}" fill="none" stroke="${home}" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#${id}-above)"/>
+      <path d="${line}" fill="none" stroke="${away}" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#${id}-below)"/>
+      ${dots}
+      <text class="trend-end" x="${(lastX + 10).toFixed(1)}" y="${lastY.toFixed(1)}" dy="0.35em">${favoredLabel(last.win_prob_home, game)}</text>
+      ${ticks}
+      ${hits}
+    </svg>`;
+}
+
+// Charts draw when a card opens and redraw if its width changes (window resize, card going full-width).
+const trendObserver = new ResizeObserver((items) => items.forEach(({ target }) => drawTrend(target, target.trendGame)));
+
+// Every team playing this week, ranked on each stat, so the matchup bars read as "8th of 28"
+// instead of raw EPA decimals. Set by renderGames before any card is built.
+let weekRanks = { n: 0 };
+
+function computeWeekRanks(games) {
+  const rows = games.flatMap((g) => ["away", "home"].map((side) => ({
+    team: g[`${side}_team`],
+    off: g.detail?.[`${side}_off_epa_play`],
+    def: g.detail?.[`${side}_def_epa_play`],
+    pace: g.detail?.[`${side}_pace`],
+  })));
+  const rank = (key, higherIsBetter) => Object.fromEntries(
+    rows.filter((r) => r[key] !== null && r[key] !== undefined)
+      .sort((a, b) => (higherIsBetter ? b[key] - a[key] : a[key] - b[key]))
+      .map((r, i) => [r.team, i + 1])
+  );
+  // Defense is EPA allowed, so lower is better.
+  return { n: rows.length, off: rank("off", true), def: rank("def", false), pace: rank("pace", true) };
+}
+
+function ordinalRank(n) {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
+}
+
+// One head-to-head row: away value | away bar ◀ label ▶ home bar | home value.
+// `share` is each bar's length (0–1); `edge` names the side with the advantage, or null.
+function h2hRow(label, game, away, home, edge) {
+  const bar = (side, s) => `
+    <span class="h2h-bar is-${side}${edge === side ? " is-edge" : ""}" style="--team:${game[`${side}_color`] || "var(--text-secondary)"}">
+      <i style="width:${Math.round(Math.max(0.04, s.share) * 100)}%"></i>
+    </span>`;
+  const val = (side, s) => `<span class="h2h-val is-${side}${edge === side ? " is-edge" : ""}">${s.text}${s.sub ? `<small>${s.sub}</small>` : ""}</span>`;
+  return `<div class="h2h-row">${val("away", away)}${bar("away", away)}<span class="h2h-label">${label}</span>${bar("home", home)}${val("home", home)}</div>`;
+}
+
+function renderMatchup(game) {
+  const d = game.detail || {};
+  const n = weekRanks.n || 1;
+  const ranked = (key, side, fmt) => {
+    const r = weekRanks[key]?.[game[`${side}_team`]];
+    const v = d[`${side}_${key === "pace" ? "pace" : `${key}_epa_play`}`];
+    return { text: v === null || v === undefined ? "—" : fmt(v), sub: r ? ordinalRank(r) : "", share: r ? (n - r + 1) / n : 0, rank: r };
+  };
+  const epa = (v) => `${v > 0 ? "+" : ""}${v.toFixed(3)}`;
+  const betterOf = (a, b) => (!a.rank || !b.rank || a.rank === b.rank ? null : a.rank < b.rank ? "away" : "home");
+
+  const offA = ranked("off", "away", epa), offH = ranked("off", "home", epa);
+  const defA = ranked("def", "away", epa), defH = ranked("def", "home", epa);
+  const paceA = ranked("pace", "away", (v) => v.toFixed(1)), paceH = ranked("pace", "home", (v) => v.toFixed(1));
+
+  const rest = (side) => {
+    const v = d[`${side}_rest`];
+    return { text: v === null || v === undefined ? "—" : `${v}`, sub: "days", share: Math.min(1, (v || 0) / 14) };
+  };
+  const restA = rest("away"), restH = rest("home");
+  const restDiff = (d.home_rest ?? 0) - (d.away_rest ?? 0);
+  const restEdge = Math.abs(restDiff) >= 2 ? (restDiff > 0 ? "home" : "away") : null;
+
+  const trades = ["away", "home"].filter((s) => d[`${s}_trade_activity`] > 0)
+    .map((s) => `${game[`${s}_team`]} made ${d[`${s}_trade_activity`]} trade${d[`${s}_trade_activity`] === 1 ? "" : "s"}`);
 
   return `
-    <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
-      <line x1="0" y1="${midY.toFixed(1)}" x2="${width}" y2="${midY.toFixed(1)}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" />
-      ${segments}
-    </svg>
-  `;
+    <div class="h2h">
+      <div class="h2h-head"><span>${game.away_team}</span><span>Rank of ${n} this week</span><span>${game.home_team}</span></div>
+      ${h2hRow("Offense <small>EPA / play</small>", game, offA, offH, betterOf(offA, offH))}
+      ${h2hRow("Defense <small>EPA allowed</small>", game, defA, defH, betterOf(defA, defH))}
+      ${h2hRow("Pace <small>plays / game</small>", game, paceA, paceH, null)}
+      ${h2hRow("Rest", game, restA, restH, restEdge)}
+    </div>
+    ${trades.length ? `<p class="h2h-note">Trades in the two weeks before kickoff: ${trades.join(", ")}.</p>` : ""}`;
 }
 
 // Readable text color for a team-colored slab (black or white, whichever contrasts more).
@@ -217,6 +354,11 @@ function renderGameCard(game) {
   if (atsHtml) strip.insertAdjacentHTML("beforeend", atsHtml);
   cardTop.appendChild(headline);
   card.appendChild(cardTop);
+  card.insertAdjacentHTML("beforeend", `
+    <div class="prob-meter" aria-hidden="true">
+      <span style="width:${awayPct}%;background:${game.away_color || "var(--text-secondary)"}"></span>
+      <span style="width:${homePct}%;background:${game.home_color || "var(--text-primary)"}"></span>
+    </div>`);
   card.appendChild(strip);
 
   const detailId = `detail-${(game.game_id || `${game.away_team}-${game.home_team}`).replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -230,28 +372,28 @@ function renderGameCard(game) {
   toggle.addEventListener("click", () => {
     const expanded = card.classList.toggle("is-expanded");
     toggle.setAttribute("aria-expanded", String(expanded));
+    const trend = detail.querySelector(".trend");
+    if (expanded) trendObserver.observe(trend);
+    else trendObserver.unobserve(trend);
   });
   card.appendChild(toggle);
 
   const detail = document.createElement("div");
   detail.id = detailId;
   detail.className = "card-detail";
-  const d = game.detail || {};
   detail.innerHTML = `
     <div class="detail-grid">
       <div class="detail-item"><span class="detail-label">Vegas line</span><span class="detail-value">${favoriteLine(game.spread_line, game)}</span></div>
       <div class="detail-item"><span class="detail-label">Model's line</span><span class="detail-value">${favoriteLine(game.pred_margin_home, game)}</span></div>
-      <div class="detail-item"><span class="detail-label">ATS Model P(home covers)</span><span class="detail-value">${fmtPct(game.ats_cover_prob_home)}</span></div>
-      <div class="detail-item"><span class="detail-label">Off EPA/play (A / H)</span><span class="detail-value">${d.away_off_epa_play ?? "—"} / ${d.home_off_epa_play ?? "—"}</span></div>
-      <div class="detail-item"><span class="detail-label">Def EPA/play allowed (A / H)</span><span class="detail-value">${d.away_def_epa_play ?? "—"} / ${d.home_def_epa_play ?? "—"}</span></div>
-      <div class="detail-item"><span class="detail-label">Pace, plays/gm (A / H)</span><span class="detail-value">${d.away_pace ?? "—"} / ${d.home_pace ?? "—"}</span></div>
-      <div class="detail-item"><span class="detail-label">Rest days (A / H)</span><span class="detail-value">${d.away_rest ?? "—"} / ${d.home_rest ?? "—"}</span></div>
+      <div class="detail-item"><span class="detail-label">${game.home_team} cover chance <small>(ATS model)</small></span><span class="detail-value">${fmtPct(game.ats_cover_prob_home)}</span></div>
     </div>
-    <div class="sparkline-block">
-      <span class="detail-label">Win Probability Movement</span>
-      ${renderSparkline(game.game_id, game.home_color, game.away_color)}
-    </div>
+    <h4 class="detail-heading">Matchup</h4>
+    ${renderMatchup(game)}
+    <h4 class="detail-heading">Model's view over the season</h4>
+    <p class="trend-summary">${trendSummary(game)}</p>
+    <div class="trend"></div>
   `;
+  detail.querySelector(".trend").trendGame = game;
   card.appendChild(detail);
 
   return card;
@@ -265,6 +407,7 @@ function renderGames(payload) {
 
   const list = document.getElementById("games-list");
   list.innerHTML = "";
+  weekRanks = computeWeekRanks(payload.games);
   payload.games.forEach((game) => list.appendChild(renderGameCard(game)));
 }
 
@@ -352,15 +495,17 @@ function renderScorecard(scorecard) {
   const cards = [
     { label: "Games Scored", value: scorecard.games_played },
     { label: "Straight-Up Record", value: scorecard.straight_up_record },
-    { label: "Straight-Up Accuracy", value: fmtPct(scorecard.straight_up_pct) },
+    { label: "Straight-Up Accuracy", value: fmtPct(scorecard.straight_up_pct), meter: scorecard.straight_up_pct },
     { label: "ATS Record", value: scorecard.ats_record },
-    { label: "ATS Accuracy", value: fmtPct(scorecard.ats_pct) },
+    { label: "ATS Accuracy", value: fmtPct(scorecard.ats_pct), meter: scorecard.ats_pct },
   ];
 
-  cards.forEach(({ label, value }) => {
+  cards.forEach(({ label, value, meter }) => {
     const el = document.createElement("div");
     el.className = "stat-card";
-    el.innerHTML = `<div class="stat-value">${value}</div><div class="stat-label">${label}</div>`;
+    const bar = meter === null || meter === undefined ? ""
+      : `<div class="stat-meter" title="Dashed mark = 50%, a coin flip"><span style="width:${(meter * 100).toFixed(1)}%"></span></div>`;
+    el.innerHTML = `<div class="stat-value">${value}</div><div class="stat-label">${label}</div>${bar}`;
     container.appendChild(el);
   });
 
@@ -386,7 +531,8 @@ function renderChart(backtest) {
   const marginLeft = 40;
   const marginBottom = 30;
   const marginTop = 10;
-  const plotW = width - marginLeft - 20;
+  const marginRight = 76;
+  const plotW = width - marginLeft - marginRight;
   const plotH = height - marginTop - marginBottom;
 
   const groupW = plotW / backtest.length;
@@ -400,7 +546,7 @@ function renderChart(backtest) {
 
   [0, 0.25, 0.5, 0.75, 1.0].forEach((v) => {
     const y = yFor(v);
-    gridlines += `<line x1="${marginLeft}" y1="${y}" x2="${width - 20}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+    gridlines += `<line x1="${marginLeft}" y1="${y}" x2="${width - marginRight}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
     gridlines += `<text x="${marginLeft - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)" font-family="var(--font-mono)">${Math.round(v * 100)}%</text>`;
   });
 
@@ -419,6 +565,8 @@ function renderChart(backtest) {
       <title>${row.season} ATS accuracy: ${(row.ats_accuracy * 100).toFixed(1)}%</title>
     </rect>`;
 
+    labels += `<text x="${winX + barW / 2}" y="${winY + 18}" text-anchor="middle" class="bar-value">${Math.round(row.win_accuracy * 100)}</text>`;
+    labels += `<text x="${atsX + barW / 2}" y="${atsY + 18}" text-anchor="middle" class="bar-value">${Math.round(row.ats_accuracy * 100)}</text>`;
     labels += `<text x="${groupX + groupW / 2}" y="${height - 8}" text-anchor="middle" font-size="12" fill="var(--text-secondary)" font-family="var(--font-mono)">${row.season}</text>`;
   });
 
@@ -427,8 +575,10 @@ function renderChart(backtest) {
   container.innerHTML = `
     <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
       ${gridlines}
-      <line x1="${marginLeft}" y1="${coinFlipY}" x2="${width - 20}" y2="${coinFlipY}" stroke="var(--text-secondary)" stroke-width="1.5" stroke-dasharray="4,4" />
+      <line x1="${marginLeft}" y1="${coinFlipY}" x2="${width - marginRight}" y2="${coinFlipY}" stroke="var(--text-primary)" stroke-width="1.5" stroke-dasharray="5,4" />
       ${bars}
+      <text x="${width - marginRight + 8}" y="${coinFlipY}" dy="-0.2em" class="chart-note">Coin</text>
+      <text x="${width - marginRight + 8}" y="${coinFlipY}" dy="1em" class="chart-note">flip</text>
       ${labels}
     </svg>
   `;

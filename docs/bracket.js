@@ -15,7 +15,7 @@ function pct(p) {
 }
 
 function heat(p) {
-  return `background: rgba(0, 229, 255, ${(Math.min(1, p) * 0.28).toFixed(3)})`;
+  return `background: rgba(255, 212, 0, ${(Math.min(1, p) * 0.28).toFixed(3)})`;
 }
 
 function teamRow(team, seed, prob, { isOut = false, isBye = false } = {}) {
@@ -31,8 +31,8 @@ function teamRow(team, seed, prob, { isOut = false, isBye = false } = {}) {
     <div class="bk-team${isOut ? " is-out" : ""}" style="--team:${color}" title="${title}">
       <span class="bk-seed">${seed ?? ""}</span>
       <img class="bk-logo" src="${logoPath(team)}" alt="" onerror="this.style.visibility='hidden'">
-      <span class="bk-abbr">${team}</span>
-      <span class="bk-rec">${odds[team]?.record ?? ""}</span>
+      <span class="bk-name"><span class="bk-abbr">${team}</span>
+      <span class="bk-rec">${odds[team]?.record ?? ""}</span></span>
       ${probHtml}
     </div>`;
 }
