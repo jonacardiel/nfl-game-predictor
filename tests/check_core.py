@@ -9,7 +9,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from export_web import update_history  # noqa: E402
-from nfl_predictor import labels, season_sim, web  # noqa: E402
+from nfl_predictor import features, labels, model, season_sim, web  # noqa: E402
+from nfl_predictor.predict_core import predict_games  # noqa: E402
 
 
 def check_ats_label_sign():
@@ -51,6 +52,38 @@ def check_cancelled_game_does_not_freeze_week():
         "home_score": [np.nan, 20, np.nan], "away_score": [np.nan, 17, np.nan],
     })
     assert web.current_season_week(sched, 2026) == 7, "a month-old unscored game is cancelled, not this week"
+
+
+def check_prime_time_is_any_evening_kickoff():
+    times = pd.Series(["20:15", "20:00", "17:00", "16:25", "13:00", None])
+    assert web.is_prime_time(times).tolist() == [True, True, True, False, False, False], \
+        "night and Saturday 5 PM games count; Sunday 4:25 and missing times don't"
+
+
+def check_played_playoff_game_keeps_real_winner():
+    p = np.full((3, 3), 0.99)  # the model loves every home team
+    home, away = np.array([0, 0, 1]), np.array([1, 2, 2])
+    winners = season_sim._home_game(home, away, p, np.random.default_rng(0), known={(1, 0): 1})
+    assert winners[0] == 1, "a game already played keeps its real winner, whatever the model thinks"
+    assert winners[1] == 0 and winners[2] == 1, "unplayed games are still simulated"
+
+
+def check_real_seeds_follow_wild_card_pairs():
+    idx = {t: i for i, t in enumerate("ABCDEFGH")}
+    wc = pd.DataFrame({"home_team": ["C", "B", "D"], "away_team": ["F", "G", "E"]})  # schedule order is arbitrary
+    sims = np.array([[0, 1, 2, 3, 4, 5, 6]] * 5)  # finished-season sims: A is 1, B 2, C 3 ...
+    seeds = season_sim._real_seeds(wc, sims, np.arange(8), idx).tolist()
+    assert seeds[0] == idx["A"], "the playoff team missing from the Wild Card games has the bye"
+    assert seeds[1:4] == [idx["B"], idx["C"], idx["D"]], "hosts ordered 2, 3, 4"
+    assert seeds[4:] == [idx["E"], idx["F"], idx["G"]], "each host's real opponent: 4v5, 3v6, 2v7"
+
+
+def check_super_bowl_gives_no_home_field():
+    row = {c: 0.0 for c in features.FEATURE_COLS}
+    row.update(home_off_epa_play=0.1, away_off_epa_play=0.0, game_type="SB", location="Neutral", spread_line=np.nan)
+    flipped = dict(row, home_off_epa_play=0.0, away_off_epa_play=0.1)
+    p = predict_games(model.Models.load(), pd.DataFrame([row, flipped]))["win_prob_home"].tolist()
+    assert abs(p[0] + p[1] - 1) < 1e-9, "listing either team as 'home' gives the same matchup on a neutral field"
 
 
 if __name__ == "__main__":

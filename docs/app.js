@@ -351,6 +351,7 @@ function renderGameCard(game) {
   const strip = document.createElement("div");
   strip.className = "card-strip";
   strip.appendChild(kickoffTag);
+  if (game.prime_time) strip.insertAdjacentHTML("beforeend", `<span class="chip-prime" title="Kickoff at 5 PM ET or later">Prime time</span>`);
   if (atsHtml) strip.insertAdjacentHTML("beforeend", atsHtml);
   cardTop.appendChild(headline);
   card.appendChild(cardTop);
@@ -400,7 +401,7 @@ function renderGameCard(game) {
 }
 
 function renderGames(payload) {
-  document.getElementById("week-title").textContent = `Week ${payload.week} — ${payload.season}`;
+  document.getElementById("week-title").textContent = `${payload.label || `Week ${payload.week}`} — ${payload.season}`;
   const updated = new Date(payload.last_updated);
   document.getElementById("last-updated").textContent =
     `Updated ${updated.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })}`;
@@ -437,7 +438,7 @@ async function loadWeek(season, week) {
     renderGames(payload);
   } catch (err) {
     console.error(err);
-    status.textContent = `Couldn't load Week ${week} — data may not be generated yet.`;
+    status.textContent = `Couldn't load that week — data may not be generated yet.`;
   } finally {
     loadingScreen.hidden = true;
     gamesList.classList.remove("is-refreshing");
@@ -448,11 +449,11 @@ async function loadWeek(season, week) {
 function populateWeekSelect(manifest) {
   const select = document.getElementById("week-select");
   select.innerHTML = "";
-  manifest.weeks.forEach(({ week, status }) => {
+  manifest.weeks.forEach(({ week, label, status }) => {
     const opt = document.createElement("option");
     opt.value = week;
-    const tag = week === manifest.current_week ? "· this week" : status === "final" ? "✓" : status === "live" ? "●" : "";
-    opt.textContent = `Week ${week} ${tag}`.trim();
+    const tag = week === manifest.current_week && status !== "final" ? "· this week" : status === "final" ? "✓" : status === "live" ? "●" : "";
+    opt.textContent = `${label || `Week ${week}`} ${tag}`.trim();
     if (week === manifest.current_week) opt.selected = true;
     select.appendChild(opt);
   });
@@ -509,6 +510,8 @@ function renderScorecard(scorecard) {
     container.appendChild(el);
   });
 
+  renderSplits(scorecard.splits || {});
+
   const SMALL_SAMPLE_THRESHOLD = 96; // roughly 6 weeks — ATS variance stays wide below this
   const caveat = document.getElementById("scorecard-caveat");
   if (scorecard.games_played > 0 && scorecard.games_played < SMALL_SAMPLE_THRESHOLD) {
@@ -517,6 +520,28 @@ function renderScorecard(scorecard) {
   } else {
     caveat.hidden = true;
   }
+}
+
+function renderSplits(splits) {
+  const rows = [
+    ["regular_season", "Regular season", ""],
+    ["prime_time", "Prime time", "Kickoff at 5 PM ET or later, any day: TNF, SNF, MNF and Saturday, Wednesday, Friday and holiday night games"],
+    ["playoffs", "Playoffs", ""],
+  ].filter(([key]) => splits[key]?.games_played > 0);
+  const cell = (record, pct) => `
+    <td><span class="split-record">${record}</span>
+      <span class="split-pct">${fmtPct(pct)}</span>
+      ${pct === null || pct === undefined ? "" : `<span class="split-meter"><i style="width:${(pct * 100).toFixed(1)}%"></i></span>`}
+    </td>`;
+  document.getElementById("scorecard-splits").innerHTML = !rows.length ? "" : `
+    <table class="split-table">
+      <thead><tr><th scope="col">Games</th><th scope="col">Straight up</th><th scope="col">Against the spread</th></tr></thead>
+      <tbody>${rows.map(([key, label, note]) => {
+        const r = splits[key];
+        return `<tr><th scope="row"${note ? ` title="${note}"` : ""}>${label} <small>${r.games_played}</small></th>${cell(r.straight_up_record, r.straight_up_pct)}${cell(r.ats_record, r.ats_pct)}</tr>`;
+      }).join("")}</tbody>
+    </table>
+    <p class="muted split-note">Prime time = kickoff at 5 PM ET or later on any day, so it counts Saturday, Wednesday and Friday night games, not just TNF, SNF and MNF.</p>`;
 }
 
 function renderChart(backtest) {
@@ -743,6 +768,7 @@ function computeRace(data) {
     const t = Math.min(last, s * RACE_STEP);
     const ranked = teams
       .map((team) => [team.abbr, valueAt(team.super_bowl, t)])
+      .filter(([, odds]) => odds > 0) // eliminated teams leave the board instead of filling it at 0%
       .sort((a, b) => b[1] - a[1])
       .slice(0, LOMBARDI_TOP_N);
     for (const [abbr] of ranked) member.get(abbr)[s] = 1;

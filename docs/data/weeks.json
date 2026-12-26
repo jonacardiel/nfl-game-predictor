@@ -4,74 +4,92 @@
   "weeks": [
     {
       "week": 1,
+      "label": "Week 1",
       "status": "final"
     },
     {
       "week": 2,
+      "label": "Week 2",
       "status": "final"
     },
     {
       "week": 3,
+      "label": "Week 3",
       "status": "final"
     },
     {
       "week": 4,
+      "label": "Week 4",
       "status": "final"
     },
     {
       "week": 5,
+      "label": "Week 5",
       "status": "final"
     },
     {
       "week": 6,
+      "label": "Week 6",
       "status": "final"
     },
     {
       "week": 7,
+      "label": "Week 7",
       "status": "final"
     },
     {
       "week": 8,
+      "label": "Week 8",
       "status": "final"
     },
     {
       "week": 9,
+      "label": "Week 9",
       "status": "final"
     },
     {
       "week": 10,
+      "label": "Week 10",
       "status": "final"
     },
     {
       "week": 11,
+      "label": "Week 11",
       "status": "final"
     },
     {
       "week": 12,
+      "label": "Week 12",
       "status": "final"
     },
     {
       "week": 13,
+      "label": "Week 13",
       "status": "final"
     },
     {
       "week": 14,
+      "label": "Week 14",
       "status": "final"
     },
     {
       "week": 15,
+      "label": "Week 15",
       "status": "final"
     },
     {
       "week": 16,
-      "status": "upcoming"
+      "label": "Week 16",
+      "status": "live"
     },
     {
       "week": 17,
+      "label": "Week 17",
       "status": "upcoming"
     },
     {
       "week": 18,
+      "label": "Week 18",
       "status": "upcoming"
     }
   ]

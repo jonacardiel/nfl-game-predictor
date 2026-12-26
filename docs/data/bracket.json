@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated": "2026-12-22T13:10:01.578619+00:00",
+  "generated": "2026-12-26T07:59:39.292820+00:00",
   "teams": {
     "ARI": {
       "name": "Arizona Cardinals",
@@ -264,49 +264,49 @@
       ]
     }
   },
-  "as_of": "Wk 16",
+  "as_of": "Now",
   "n_sims": 10000,
-  "exact_bracket_prob": 0.0023,
+  "exact_bracket_prob": 0.0045,
   "conferences": {
     "AFC": {
       "seeds": [
         {
           "seed": 1,
           "team": "BUF",
-          "prob": 0.8331
+          "prob": 0.9824
         },
         {
           "seed": 2,
           "team": "DEN",
-          "prob": 0.4992
+          "prob": 0.4813
         },
         {
           "seed": 3,
           "team": "JAX",
-          "prob": 0.4916
+          "prob": 0.4065
         },
         {
           "seed": 4,
           "team": "CIN",
-          "prob": 0.4939
+          "prob": 0.4894
         },
         {
           "seed": 5,
           "team": "KC",
-          "prob": 0.6254
+          "prob": 0.5874
         },
         {
           "seed": 6,
           "team": "PIT",
-          "prob": 0.2547
+          "prob": 0.2558
         },
         {
           "seed": 7,
           "team": "NE",
-          "prob": 0.2947
+          "prob": 0.2981
         }
       ],
-      "exact_seeding_prob": 0.041,
+      "exact_seeding_prob": 0.0446,
       "rounds": [
         {
           "name": "Wild Card",
@@ -317,7 +317,8 @@
               "home_seed": 2,
               "away_seed": 7,
               "p_home": 0.5369,
-              "winner": "DEN"
+              "winner": "DEN",
+              "final": false
             },
             {
               "home": "JAX",
@@ -325,7 +326,8 @@
               "home_seed": 3,
               "away_seed": 6,
               "p_home": 0.7354,
-              "winner": "JAX"
+              "winner": "JAX",
+              "final": false
             },
             {
               "home": "CIN",
@@ -333,7 +335,8 @@
               "home_seed": 4,
               "away_seed": 5,
               "p_home": 0.4422,
-              "winner": "KC"
+              "winner": "KC",
+              "final": false
             }
           ]
         },
@@ -346,7 +349,8 @@
               "home_seed": 1,
               "away_seed": 5,
               "p_home": 0.5433,
-              "winner": "BUF"
+              "winner": "BUF",
+              "final": false
             },
             {
               "home": "DEN",
@@ -354,7 +358,8 @@
               "home_seed": 2,
               "away_seed": 3,
               "p_home": 0.4354,
-              "winner": "JAX"
+              "winner": "JAX",
+              "final": false
             }
           ]
         },
@@ -367,7 +372,8 @@
               "home_seed": 1,
               "away_seed": 3,
               "p_home": 0.5424,
-              "winner": "BUF"
+              "winner": "BUF",
+              "final": false
             }
           ]
         }
@@ -378,51 +384,52 @@
         {
           "seed": 1,
           "team": "SF",
-          "prob": 0.9664
+          "prob": 0.9533
         },
         {
           "seed": 2,
-          "team": "DET",
-          "prob": 0.455
+          "team": "CHI",
+          "prob": 0.5422
         },
         {
           "seed": 3,
           "team": "NYG",
-          "prob": 0.5353
+          "prob": 0.5367
         },
         {
           "seed": 4,
           "team": "CAR",
-          "prob": 0.5401
+          "prob": 0.5413
         },
         {
           "seed": 5,
-          "team": "CHI",
-          "prob": 0.3451
+          "team": "DET",
+          "prob": 0.4421
         },
         {
           "seed": 6,
           "team": "MIN",
-          "prob": 0.4084
+          "prob": 0.4368
         },
         {
           "seed": 7,
           "team": "SEA",
-          "prob": 0.3632
+          "prob": 0.5306
         }
       ],
-      "exact_seeding_prob": 0.0498,
+      "exact_seeding_prob": 0.0917,
       "rounds": [
         {
           "name": "Wild Card",
           "games": [
             {
-              "home": "DET",
+              "home": "CHI",
               "away": "SEA",
               "home_seed": 2,
               "away_seed": 7,
-              "p_home": 0.5779,
-              "winner": "DET"
+              "p_home": 0.5383,
+              "winner": "CHI",
+              "final": false
             },
             {
               "home": "NYG",
@@ -430,15 +437,17 @@
               "home_seed": 3,
               "away_seed": 6,
               "p_home": 0.5879,
-              "winner": "NYG"
+              "winner": "NYG",
+              "final": false
             },
             {
               "home": "CAR",
-              "away": "CHI",
+              "away": "DET",
               "home_seed": 4,
               "away_seed": 5,
-              "p_home": 0.5217,
-              "winner": "CAR"
+              "p_home": 0.462,
+              "winner": "DET",
+              "final": false
             }
           ]
         },
@@ -447,19 +456,21 @@
           "games": [
             {
               "home": "SF",
-              "away": "CAR",
+              "away": "DET",
               "home_seed": 1,
-              "away_seed": 4,
-              "p_home": 0.699,
-              "winner": "SF"
+              "away_seed": 5,
+              "p_home": 0.6415,
+              "winner": "SF",
+              "final": false
             },
             {
-              "home": "DET",
+              "home": "CHI",
               "away": "NYG",
               "home_seed": 2,
               "away_seed": 3,
-              "p_home": 0.6639,
-              "winner": "DET"
+              "p_home": 0.6272,
+              "winner": "CHI",
+              "final": false
             }
           ]
         },
@@ -468,22 +479,25 @@
           "games": [
             {
               "home": "SF",
-              "away": "DET",
+              "away": "CHI",
               "home_seed": 1,
               "away_seed": 2,
-              "p_home": 0.6415,
-              "winner": "SF"
+              "p_home": 0.6945,
+              "winner": "SF",
+              "final": false
             }
           ]
         }
       ]
     }
   },
+  "phase": "regular",
   "super_bowl": {
     "afc": "BUF",
     "nfc": "SF",
     "p_afc": 0.4192,
-    "winner": "SF"
+    "winner": "SF",
+    "final": false
   },
   "odds": {
     "ARI": {
@@ -545,22 +559,22 @@
     },
     "BUF": {
       "conf": "AFC",
-      "record": "12-2",
-      "proj_wins": 14.1,
+      "record": "13-2",
+      "proj_wins": 14.5,
       "seed_probs": [
-        0.8331,
-        0.1392,
-        0.026,
-        0.0017,
+        0.9824,
+        0.0146,
+        0.003,
+        0.0,
         0.0,
         0.0,
         0.0
       ],
       "playoff": 1.0,
-      "divisional": 0.9441,
-      "conf_game": 0.5912,
-      "conf_title": 0.3409,
-      "super_bowl": 0.1731
+      "divisional": 0.9951,
+      "conf_game": 0.6228,
+      "conf_title": 0.3744,
+      "super_bowl": 0.1901
     },
     "CAR": {
       "conf": "NFC",
@@ -569,55 +583,55 @@
       "seed_probs": [
         0.0,
         0.0,
-        0.4558,
-        0.5401,
+        0.4549,
+        0.5413,
         0.0,
         0.0,
         0.0
       ],
-      "playoff": 0.9959,
-      "divisional": 0.5489,
-      "conf_game": 0.2528,
-      "conf_title": 0.1004,
-      "super_bowl": 0.0422
+      "playoff": 0.9962,
+      "divisional": 0.5404,
+      "conf_game": 0.252,
+      "conf_title": 0.095,
+      "super_bowl": 0.0418
     },
     "CHI": {
       "conf": "NFC",
-      "record": "11-3",
-      "proj_wins": 12.6,
+      "record": "12-3",
+      "proj_wins": 13.1,
       "seed_probs": [
-        0.015,
-        0.4332,
+        0.0288,
+        0.5422,
         0.0,
         0.0,
-        0.3451,
-        0.1582,
-        0.0419
+        0.3131,
+        0.1024,
+        0.0135
       ],
-      "playoff": 0.9934,
-      "divisional": 0.5382,
-      "conf_game": 0.2624,
-      "conf_title": 0.1045,
-      "super_bowl": 0.0482
+      "playoff": 1.0,
+      "divisional": 0.5636,
+      "conf_game": 0.2896,
+      "conf_title": 0.1125,
+      "super_bowl": 0.052
     },
     "CIN": {
       "conf": "AFC",
       "record": "9-5",
       "proj_wins": 10.9,
       "seed_probs": [
-        0.0003,
-        0.0369,
-        0.1783,
-        0.4939,
-        0.0405,
-        0.1023,
-        0.0922
+        0.0,
+        0.0516,
+        0.18,
+        0.4894,
+        0.0388,
+        0.1005,
+        0.0887
       ],
-      "playoff": 0.9444,
-      "divisional": 0.4589,
-      "conf_game": 0.1905,
-      "conf_title": 0.0802,
-      "super_bowl": 0.0331
+      "playoff": 0.949,
+      "divisional": 0.4635,
+      "conf_game": 0.1894,
+      "conf_title": 0.0773,
+      "super_bowl": 0.0319
     },
     "CLE": {
       "conf": "AFC",
@@ -625,17 +639,17 @@
       "proj_wins": 9.3,
       "seed_probs": [
         0.0,
-        0.0007,
-        0.013,
-        0.0929,
-        0.0258,
-        0.125,
-        0.2565
+        0.0004,
+        0.0136,
+        0.0831,
+        0.0219,
+        0.1315,
+        0.2582
       ],
-      "playoff": 0.5139,
-      "divisional": 0.1676,
-      "conf_game": 0.0511,
-      "conf_title": 0.0171,
+      "playoff": 0.5087,
+      "divisional": 0.1642,
+      "conf_game": 0.051,
+      "conf_title": 0.017,
       "super_bowl": 0.0052
     },
     "DAL": {
@@ -659,65 +673,65 @@
     },
     "DEN": {
       "conf": "AFC",
-      "record": "11-3",
-      "proj_wins": 12.6,
+      "record": "11-4",
+      "proj_wins": 12.2,
       "seed_probs": [
-        0.1483,
-        0.4992,
-        0.2231,
-        0.0407,
-        0.0774,
-        0.0106,
-        0.0007
+        0.0086,
+        0.4813,
+        0.3003,
+        0.0652,
+        0.1218,
+        0.021,
+        0.0018
       ],
       "playoff": 1.0,
-      "divisional": 0.6122,
-      "conf_game": 0.2784,
-      "conf_title": 0.1177,
-      "super_bowl": 0.0471
+      "divisional": 0.5484,
+      "conf_game": 0.2312,
+      "conf_title": 0.0911,
+      "super_bowl": 0.0356
     },
     "DET": {
       "conf": "NFC",
       "record": "11-3",
       "proj_wins": 12.7,
       "seed_probs": [
-        0.0178,
-        0.455,
+        0.0172,
+        0.357,
         0.0,
         0.0,
-        0.3756,
-        0.1192,
-        0.0284
+        0.4421,
+        0.1462,
+        0.0375
       ],
-      "playoff": 0.996,
-      "divisional": 0.5869,
-      "conf_game": 0.3256,
-      "conf_title": 0.1447,
-      "super_bowl": 0.0714
+      "playoff": 1.0,
+      "divisional": 0.586,
+      "conf_game": 0.3154,
+      "conf_title": 0.1384,
+      "super_bowl": 0.0682
     },
     "GB": {
       "conf": "NFC",
-      "record": "8-6",
-      "proj_wins": 9.5,
+      "record": "8-7",
+      "proj_wins": 9.1,
       "seed_probs": [
         0.0,
         0.0,
         0.0,
         0.0,
-        0.0055,
-        0.0462,
-        0.1223
+        0.0,
+        0.0039,
+        0.0431
       ],
-      "playoff": 0.174,
-      "divisional": 0.0792,
-      "conf_game": 0.0261,
-      "conf_title": 0.011,
-      "super_bowl": 0.0054
+      "playoff": 0.047,
+      "divisional": 0.0204,
+      "conf_game": 0.007,
+      "conf_title": 0.0029,
+      "super_bowl": 0.0014
     },
     "HOU": {
       "conf": "AFC",
-      "record": "5-9",
-      "proj_wins": 6.7,
+      "record": "6-9",
+      "proj_wins": 7.1,
       "seed_probs": [
         0.0,
         0.0,
@@ -725,13 +739,13 @@
         0.0,
         0.0,
         0.0,
-        0.0004
+        0.0003
       ],
-      "playoff": 0.0004,
-      "divisional": 0.0002,
-      "conf_game": 0.0001,
-      "conf_title": 0.0001,
-      "super_bowl": 0.0001
+      "playoff": 0.0003,
+      "divisional": 0.0,
+      "conf_game": 0.0,
+      "conf_title": 0.0,
+      "super_bowl": 0.0
     },
     "IND": {
       "conf": "AFC",
@@ -757,57 +771,57 @@
       "record": "10-4",
       "proj_wins": 12.0,
       "seed_probs": [
-        0.0182,
-        0.2834,
-        0.4916,
-        0.2068,
+        0.009,
+        0.3923,
+        0.4065,
+        0.1922,
         0.0,
         0.0,
         0.0
       ],
       "playoff": 1.0,
-      "divisional": 0.6854,
-      "conf_game": 0.4065,
-      "conf_title": 0.2244,
-      "super_bowl": 0.1142
+      "divisional": 0.6829,
+      "conf_game": 0.4152,
+      "conf_title": 0.2167,
+      "super_bowl": 0.1093
     },
     "KC": {
       "conf": "AFC",
       "record": "9-5",
       "proj_wins": 10.9,
       "seed_probs": [
-        0.0001,
-        0.0384,
-        0.0399,
-        0.0103,
-        0.6254,
-        0.1846,
-        0.0757
+        0.0,
+        0.0566,
+        0.0676,
+        0.0204,
+        0.5874,
+        0.1681,
+        0.0737
       ],
-      "playoff": 0.9744,
-      "divisional": 0.5313,
-      "conf_game": 0.2693,
-      "conf_title": 0.1422,
-      "super_bowl": 0.0705
+      "playoff": 0.9738,
+      "divisional": 0.552,
+      "conf_game": 0.2799,
+      "conf_title": 0.1448,
+      "super_bowl": 0.0721
     },
     "LA": {
       "conf": "NFC",
-      "record": "8-6",
-      "proj_wins": 9.7,
+      "record": "8-7",
+      "proj_wins": 9.2,
       "seed_probs": [
         0.0,
         0.0,
         0.0,
         0.0,
-        0.0045,
-        0.0713,
-        0.2253
+        0.0,
+        0.0086,
+        0.0892
       ],
-      "playoff": 0.3011,
-      "divisional": 0.1531,
-      "conf_game": 0.0577,
-      "conf_title": 0.0278,
-      "super_bowl": 0.015
+      "playoff": 0.0978,
+      "divisional": 0.048,
+      "conf_game": 0.0154,
+      "conf_title": 0.009,
+      "super_bowl": 0.0047
     },
     "LAC": {
       "conf": "AFC",
@@ -839,10 +853,10 @@
         0.0,
         0.0,
         0.0,
-        0.0002
+        0.0001
       ],
-      "playoff": 0.0002,
-      "divisional": 0.0001,
+      "playoff": 0.0001,
+      "divisional": 0.0,
       "conf_game": 0.0,
       "conf_title": 0.0,
       "super_bowl": 0.0
@@ -871,19 +885,19 @@
       "record": "10-4",
       "proj_wins": 11.4,
       "seed_probs": [
-        0.0008,
-        0.0782,
+        0.0007,
+        0.0541,
         0.0,
         0.0,
-        0.2267,
-        0.4084,
-        0.2189
+        0.1868,
+        0.4368,
+        0.2861
       ],
-      "playoff": 0.933,
-      "divisional": 0.3381,
-      "conf_game": 0.0999,
-      "conf_title": 0.0283,
-      "super_bowl": 0.0095
+      "playoff": 0.9645,
+      "divisional": 0.352,
+      "conf_game": 0.0954,
+      "conf_title": 0.0295,
+      "super_bowl": 0.0104
     },
     "NE": {
       "conf": "AFC",
@@ -894,15 +908,15 @@
         0.0,
         0.0,
         0.0,
-        0.1494,
-        0.3228,
-        0.2947
+        0.1529,
+        0.3231,
+        0.2981
       ],
-      "playoff": 0.7669,
-      "divisional": 0.3112,
-      "conf_game": 0.1208,
-      "conf_title": 0.048,
-      "super_bowl": 0.019
+      "playoff": 0.7741,
+      "divisional": 0.3152,
+      "conf_game": 0.1234,
+      "conf_title": 0.0495,
+      "super_bowl": 0.0191
     },
     "NO": {
       "conf": "NFC",
@@ -930,17 +944,17 @@
       "seed_probs": [
         0.0,
         0.0,
-        0.5353,
-        0.424,
+        0.5367,
+        0.4229,
         0.0,
         0.0,
         0.0
       ],
-      "playoff": 0.9593,
-      "divisional": 0.4628,
-      "conf_game": 0.1775,
-      "conf_title": 0.0573,
-      "super_bowl": 0.0216
+      "playoff": 0.9596,
+      "divisional": 0.4554,
+      "conf_game": 0.1673,
+      "conf_title": 0.0562,
+      "super_bowl": 0.0218
     },
     "NYJ": {
       "conf": "AFC",
@@ -953,18 +967,18 @@
         0.0,
         0.0,
         0.0,
-        0.0005
+        0.0002
       ],
-      "playoff": 0.0005,
-      "divisional": 0.0002,
-      "conf_game": 0.0001,
+      "playoff": 0.0002,
+      "divisional": 0.0,
+      "conf_game": 0.0,
       "conf_title": 0.0,
       "super_bowl": 0.0
     },
     "PHI": {
       "conf": "NFC",
-      "record": "4-10",
-      "proj_wins": 4.9,
+      "record": "4-11",
+      "proj_wins": 4.5,
       "seed_probs": [
         0.0,
         0.0,
@@ -983,48 +997,48 @@
     "PIT": {
       "conf": "AFC",
       "record": "8-5-1",
-      "proj_wins": 10.0,
+      "proj_wins": 9.9,
       "seed_probs": [
         0.0,
-        0.0022,
-        0.0281,
-        0.1537,
-        0.0815,
-        0.2547,
-        0.2791
+        0.0032,
+        0.029,
+        0.1497,
+        0.0772,
+        0.2558,
+        0.2789
       ],
-      "playoff": 0.7993,
-      "divisional": 0.2888,
-      "conf_game": 0.092,
-      "conf_title": 0.0294,
-      "super_bowl": 0.0103
+      "playoff": 0.7938,
+      "divisional": 0.2787,
+      "conf_game": 0.0871,
+      "conf_title": 0.0292,
+      "super_bowl": 0.0106
     },
     "SEA": {
       "conf": "NFC",
-      "record": "9-5",
-      "proj_wins": 10.4,
+      "record": "10-5",
+      "proj_wins": 10.9,
       "seed_probs": [
         0.0,
         0.0,
         0.0,
         0.0,
-        0.0426,
-        0.1967,
-        0.3632
+        0.058,
+        0.3021,
+        0.5306
       ],
-      "playoff": 0.6025,
-      "divisional": 0.2826,
-      "conf_game": 0.1027,
-      "conf_title": 0.052,
-      "super_bowl": 0.0238
+      "playoff": 0.8907,
+      "divisional": 0.4249,
+      "conf_game": 0.1479,
+      "conf_title": 0.0669,
+      "super_bowl": 0.0296
     },
     "SF": {
       "conf": "NFC",
       "record": "13-1",
       "proj_wins": 15.2,
       "seed_probs": [
-        0.9664,
-        0.0336,
+        0.9533,
+        0.0467,
         0.0,
         0.0,
         0.0,
@@ -1032,10 +1046,10 @@
         0.0
       ],
       "playoff": 1.0,
-      "divisional": 0.9902,
-      "conf_game": 0.6885,
-      "conf_title": 0.472,
-      "super_bowl": 0.2895
+      "divisional": 0.9888,
+      "conf_game": 0.7034,
+      "conf_title": 0.4878,
+      "super_bowl": 0.2954
     },
     "TB": {
       "conf": "NFC",
@@ -1045,14 +1059,14 @@
         0.0,
         0.0,
         0.0,
-        0.0041,
+        0.0038,
         0.0,
         0.0,
         0.0
       ],
-      "playoff": 0.0041,
-      "divisional": 0.0017,
-      "conf_game": 0.0004,
+      "playoff": 0.0038,
+      "divisional": 0.0016,
+      "conf_game": 0.0003,
       "conf_title": 0.0001,
       "super_bowl": 0.0
     },
@@ -1082,16 +1096,16 @@
       "seed_probs": [
         0.0,
         0.0,
-        0.0089,
-        0.0318,
+        0.0084,
+        0.032,
         0.0,
         0.0,
         0.0
       ],
-      "playoff": 0.0407,
-      "divisional": 0.0183,
-      "conf_game": 0.0064,
-      "conf_title": 0.0019,
+      "playoff": 0.0404,
+      "divisional": 0.0189,
+      "conf_game": 0.0063,
+      "conf_title": 0.0017,
       "super_bowl": 0.0008
     }
   }

@@ -44,12 +44,13 @@ def _team_week_epa(plays: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def _full_team_week_grid(schedules: pd.DataFrame) -> pd.DataFrame:
-    """Every (season, week, team) a team is scheduled to play REG, including
-    weeks that haven't happened yet (no pbp rows) — so a not-yet-played week
-    still gets a row that can fall back to prior-season/league stats."""
-    reg = schedules[schedules["game_type"] == "REG"]
-    home = reg[["season", "week", "home_team"]].rename(columns={"home_team": "team"})
-    away = reg[["season", "week", "away_team"]].rename(columns={"away_team": "team"})
+    """Every (season, week, team) a team is scheduled to play, including weeks that
+    haven't happened yet (no pbp rows) — so a not-yet-played week still gets a row
+    that can fall back to prior-season/league stats. Playoff weeks get rows too: only
+    regular-season plays are counted, so a playoff game's features are the team's full
+    regular-season stats, and regular-season rows (which come first) are unchanged."""
+    home = schedules[["season", "week", "home_team"]].rename(columns={"home_team": "team"})
+    away = schedules[["season", "week", "away_team"]].rename(columns={"away_team": "team"})
     return pd.concat([home, away], ignore_index=True).drop_duplicates()
 
 

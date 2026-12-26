@@ -32,42 +32,71 @@ def load_features_for_season(season: int) -> pd.DataFrame:
     return features.build_game_features(team_week, schedules)
 
 
+def _swapped(x: pd.DataFrame) -> pd.DataFrame:
+    """The same games with home and away switched: what the model sees if the away team hosted."""
+    out = x.copy()
+    for c in features.STAT_COLS:
+        out[f"home_{c}"], out[f"away_{c}"] = x[f"away_{c}"], x[f"home_{c}"]
+    for c in ("rest_diff", "trade_diff", "spread_line"):
+        if c in out:
+            out[c] = -x[c]
+    return out
+
+
+def predict_games(models: model.Models, games: pd.DataFrame) -> pd.DataFrame:
+    """Add win probability, predicted margin and the ATS pick to every row of `games`
+    (rows must have features). The web cards, the CLI and the season scorecard all use this,
+    so a graded pick is always the pick that was shown."""
+    out = games.copy()
+    x = out[features.FEATURE_COLS]
+    out["win_prob_home"] = models.win_model.predict_proba(x)[:, 1]
+    out["pred_margin_home"] = models.margin_model.predict(x)
+
+    # The Super Bowl is on a neutral field: average both orientations so nobody gets home field.
+    # Neutral-site regular-season games (London etc.) keep the listed home team, as in training.
+    neutral = (out.get("location") == "Neutral") & (out["game_type"] != "REG")
+    if neutral.any():
+        xs = _swapped(x[neutral])
+        out.loc[neutral, "win_prob_home"] = 0.5 * (out.loc[neutral, "win_prob_home"] + 1 - models.win_model.predict_proba(xs)[:, 1])
+        out.loc[neutral, "pred_margin_home"] = 0.5 * (out.loc[neutral, "pred_margin_home"] - models.margin_model.predict(xs))
+
+    out["ats_pick"] = "N/A"
+    out["covers_by"] = float("nan")
+    out["ats_cover_prob_home"] = float("nan")
+    has_spread = out["spread_line"].notna()
+    if has_spread.any():
+        sub = out.loc[has_spread]
+
+        # The live pick and its point margin both come from the margin model vs.
+        # the spread, so the table is internally consistent (a positive "covers by"
+        # always means the picked side is favored to cover, never the opposite).
+        covers_by = sub["pred_margin_home"] - sub["spread_line"]
+        out.loc[has_spread, "covers_by"] = covers_by
+        out.loc[has_spread, "ats_pick"] = covers_by.apply(lambda v: "HOME" if v > 0 else "AWAY")
+
+        # The dedicated logistic-regression ATS classifier's own probability is
+        # still reported (as an independent cross-check, not the source of the pick).
+        p_ats = models.ats_model.predict_proba(sub[model.ATS_FEATURE_COLS])[:, 1]
+        sub_neutral = neutral[has_spread].to_numpy()
+        if sub_neutral.any():
+            xs = _swapped(sub.loc[sub_neutral, model.ATS_FEATURE_COLS])
+            p_ats[sub_neutral] = 0.5 * (p_ats[sub_neutral] + 1 - models.ats_model.predict_proba(xs)[:, 1])
+        out.loc[has_spread, "ats_cover_prob_home"] = p_ats
+
+    return out
+
+
 def predict_week(models: model.Models, games: pd.DataFrame, season: int, week: int) -> pd.DataFrame:
     """Return the prediction table for one week of `games` (from load_features_for_season),
-    sorted by home win probability descending. Raises SystemExit with a clear message if
-    the week has no REG games or features can't be computed."""
-    target = games[
-        (games["season"] == season) & (games["week"] == week) & (games["game_type"] == "REG")
-    ].copy()
+    regular season or playoffs, sorted by home win probability descending. Raises SystemExit
+    with a clear message if the week has no games or features can't be computed."""
+    target = games[(games["season"] == season) & (games["week"] == week)]
     if target.empty:
-        raise SystemExit(f"No regular-season games found for season={season}, week={week}.")
+        raise SystemExit(f"No games found for season={season}, week={week}.")
 
     missing = target[features.FEATURE_COLS].isna().any(axis=1)
     if missing.any():
         bad = target.loc[missing, ["home_team", "away_team"]]
         raise SystemExit(f"Missing features for: {bad.to_dict('records')} — run train.py first / check data availability.")
 
-    x = target[features.FEATURE_COLS]
-    target["win_prob_home"] = models.win_model.predict_proba(x)[:, 1]
-    target["pred_margin_home"] = models.margin_model.predict(x)
-
-    target["ats_pick"] = "N/A"
-    target["covers_by"] = float("nan")
-    target["ats_cover_prob_home"] = float("nan")
-    has_spread = target["spread_line"].notna()
-    if has_spread.any():
-        sub = target.loc[has_spread]
-
-        # The live pick and its point margin both come from the margin model vs.
-        # the spread, so the table is internally consistent (a positive "covers by"
-        # always means the picked side is favored to cover, never the opposite).
-        covers_by = sub["pred_margin_home"] - sub["spread_line"]
-        target.loc[has_spread, "covers_by"] = covers_by
-        target.loc[has_spread, "ats_pick"] = covers_by.apply(lambda v: "HOME" if v > 0 else "AWAY")
-
-        # The dedicated logistic-regression ATS classifier's own probability is
-        # still reported (as an independent cross-check, not the source of the pick).
-        x_ats = sub[model.ATS_FEATURE_COLS]
-        target.loc[has_spread, "ats_cover_prob_home"] = models.ats_model.predict_proba(x_ats)[:, 1]
-
-    return target.sort_values("win_prob_home", ascending=False)
+    return predict_games(models, target).sort_values("win_prob_home", ascending=False)

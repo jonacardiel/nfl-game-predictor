@@ -720,3 +720,51 @@ section h2 {
 }
 .site-footer a { color: var(--accent); }
 .site-footer p { margin: 4px 0; }
+
+/* Prime-time tag in a game card's data strip. */
+.chip-prime {
+  padding: 0 6px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111;
+  background: var(--accent);
+}
+
+/* Scorecard splits: regular season / prime time / playoffs. */
+.split-table { width: 100%; margin-top: 10px; border-collapse: collapse; background: var(--bg-surface); border: 1px solid var(--border); }
+.split-table th, .split-table td { padding: 10px 14px; text-align: left; border-top: 1px solid #222a35; }
+.split-table thead th { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); border-top: none; }
+.split-table tbody th { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; white-space: nowrap; }
+.split-table tbody th small { margin-left: 4px; font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); letter-spacing: 0; }
+.split-record { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
+.split-pct { margin-left: 8px; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
+.split-meter { position: relative; display: block; max-width: 160px; height: 5px; margin-top: 6px; background: #1c222c; }
+.split-meter i { display: block; height: 100%; background: var(--accent); }
+.split-meter::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px dashed var(--text-primary); }
+.split-note { margin: 8px 0 0; font-size: 0.8rem; }
+@media (max-width: 640px) {
+  .split-table th, .split-table td { padding: 8px; }
+  .split-record { display: block; font-size: 1.1rem; }
+  .split-pct { margin-left: 0; }
+}
+
+/* Bracket results once games are played. */
+.bk-score { margin-left: auto; font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; line-height: 1; }
+.bk-team.is-out .bk-score { color: var(--text-secondary); font-weight: 600; }
+.bk-final-tag {
+  display: block;
+  padding: 2px 8px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background: #11151c;
+  border-bottom: 1px solid var(--border);
+}
+.sb-champ.is-champion { border-top-color: var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--team) 22%, var(--bg-surface)), var(--bg-surface)); }
+.sb-champ.is-champion .sb-champ-odds { color: var(--accent); font-weight: 700; }

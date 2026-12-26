@@ -11,6 +11,7 @@ N_SIMS = 10_000
 # a stand-in for the NFL's real tiebreakers, which this doesn't model.
 TIEBREAK_NOISE = 0.4
 STRENGTH_STATS = ("off_epa_play", "def_epa_play", "pace")
+ROUND_SHORT = {"WC": "WC", "DIV": "DIV", "CON": "CONF", "SB": "SB"}
 
 
 def _team_positions(teams: pd.Series, idx: dict) -> np.ndarray:
@@ -27,9 +28,7 @@ def _known_inputs(pbp, trades, schedules, season, week):
     if week is None:
         return pbp, trades
     in_past = (pbp["season"] < season) | (pbp["week"] < week)
-    week_games = schedules[
-        (schedules["season"] == season) & (schedules["week"] == week) & (schedules["game_type"] == "REG")
-    ]
+    week_games = schedules[(schedules["season"] == season) & (schedules["week"] == week)]
     week_start = pd.to_datetime(week_games["gameday"]).min()
     return pbp[in_past], trades[trades["trade_date"] < week_start]
 
@@ -63,16 +62,34 @@ def _seed_conference(score: np.ndarray, conf_teams: np.ndarray, divisions: list[
     return np.concatenate([top4, wild_cards], axis=1)
 
 
-def _home_game(home, away, p_home, rng):
-    return np.where(rng.random(len(home)) < p_home[home, away], home, away)
+def _home_game(home, away, p_home, rng, known=None):
+    """Winner of each simulated game; a matchup already played (in `known`, by team-index
+    pair) keeps its real winner instead of being simulated."""
+    winners = np.where(rng.random(len(home)) < p_home[home, away], home, away)
+    for (a, b), winner in (known or {}).items():
+        winners[((home == a) & (away == b)) | ((home == b) & (away == a))] = winner
+    return winners
 
 
-def _play_conference(seeds: np.ndarray, p_home: np.ndarray, rng) -> dict:
+def _real_seeds(wc_games: pd.DataFrame, sim_seeds: np.ndarray, conf_teams: np.ndarray, idx: dict) -> np.ndarray:
+    """The actual 7 seeds once the Wild Card round is scheduled. The schedule names six of the
+    seven teams and pairs them (2v7, 3v6, 4v5); the bye team and the 2/3/4 order come from
+    the finished-season simulation, which can only differ from the NFL on a tiebreaker."""
+    home = [idx[t] for t in wc_games["home_team"]]
+    away = [idx[t] for t in wc_games["away_team"]]
+    others = [t for t in conf_teams if t not in home + away]
+    bye = max(others, key=lambda t: (sim_seeds[:, 0] == t).sum())
+    avg_seed = {t: np.where(sim_seeds == t)[1].mean() if (sim_seeds == t).any() else 9.0 for t in home}
+    order = sorted(range(len(home)), key=lambda i: avg_seed[home[i]])
+    return np.array([bye] + [home[i] for i in order] + [away[i] for i in reversed(order)])
+
+
+def _play_conference(seeds: np.ndarray, p_home: np.ndarray, rng, known=None) -> dict:
     """Play one conference's bracket; returns who reached each round, per sim."""
     n_sims = len(seeds)
     teams, team_seeds = [seeds[:, 0]], [np.ones(n_sims, dtype=int)]
     for hi, lo in ((1, 6), (2, 5), (3, 4)):  # wild card round: 2v7, 3v6, 4v5
-        winner = _home_game(seeds[:, hi], seeds[:, lo], p_home, rng)
+        winner = _home_game(seeds[:, hi], seeds[:, lo], p_home, rng, known)
         teams.append(winner)
         team_seeds.append(np.where(winner == seeds[:, hi], hi + 1, lo + 1))
 
@@ -82,8 +99,8 @@ def _play_conference(seeds: np.ndarray, p_home: np.ndarray, rng) -> dict:
     field = np.take_along_axis(field, order, axis=1)
     field_seeds = np.take_along_axis(field_seeds, order, axis=1)
 
-    a = _home_game(field[:, 0], field[:, 3], p_home, rng)
-    b = _home_game(field[:, 1], field[:, 2], p_home, rng)
+    a = _home_game(field[:, 0], field[:, 3], p_home, rng, known)
+    b = _home_game(field[:, 1], field[:, 2], p_home, rng, known)
     a_seed = np.where(a == field[:, 0], field_seeds[:, 0], field_seeds[:, 3])
     b_seed = np.where(b == field[:, 1], field_seeds[:, 1], field_seeds[:, 2])
     host = np.where(a_seed < b_seed, a, b)
@@ -91,7 +108,7 @@ def _play_conference(seeds: np.ndarray, p_home: np.ndarray, rng) -> dict:
     return {
         "divisional": field,
         "conf_game": np.column_stack([a, b]),
-        "champion": _home_game(host, visitor, p_home, rng),
+        "champion": _home_game(host, visitor, p_home, rng, known),
     }
 
 
@@ -108,6 +125,16 @@ def _simulate_checkpoint(models, pbp, trades, schedules, conf_meta, season, week
     final = reg["home_score"].notna() & reg["away_score"].notna()
     played_mask = final if week is None else final & (reg["week"] < week)
     played, remaining = reg[played_mask], reg[~played_mask]
+
+    # Playoff games finished before this checkpoint, as real results the simulation must respect.
+    post = games[(games["season"] == season) & (games["game_type"] != "REG")]
+    post_final = post[post["home_score"].notna() & post["away_score"].notna()]
+    if week is not None:
+        post_final = post_final[post_final["week"] < week]
+    known = {}
+    for g in post_final.itertuples():
+        winner = g.home_team if g.home_score > g.away_score else g.away_team
+        known[(idx[g.home_team], idx[g.away_team])] = idx[winner]
 
     base_wins = np.zeros(n)
     margin = (played["home_score"] - played["away_score"]).to_numpy()
@@ -144,11 +171,16 @@ def _simulate_checkpoint(models, pbp, trades, schedules, conf_meta, season, week
             for div in sorted(conf_meta.loc[in_conf, "division"].unique())
         ]
         seeds_by_conf[conf] = _seed_conference(score, conf_teams, divisions)
-        brackets[conf] = _play_conference(seeds_by_conf[conf], p_home, rng)
+        # Regular season over and the Wild Card round on the schedule: the field is real now.
+        wc = post[(post["game_type"] == "WC") & post["home_team"].map(conf_meta["conf"]).eq(conf)]
+        if remaining.empty and len(wc) == 3:
+            real = _real_seeds(wc, seeds_by_conf[conf], conf_teams, idx)
+            seeds_by_conf[conf] = np.tile(real, (n_sims, 1))
+        brackets[conf] = _play_conference(seeds_by_conf[conf], p_home, rng, known)
 
     p_neutral = 0.5 * (p_home + (1 - p_home.T))
     afc, nfc = brackets["AFC"]["champion"], brackets["NFC"]["champion"]
-    champion = np.where(rng.random(n_sims) < p_neutral[afc, nfc], afc, nfc)
+    champion = _home_game(afc, nfc, p_neutral, rng, known)
 
     def share(arrays) -> np.ndarray:
         return np.bincount(np.concatenate([a.ravel() for a in arrays]), minlength=n) / n_sims
@@ -179,6 +211,11 @@ def _simulate_checkpoint(models, pbp, trades, schedules, conf_meta, season, week
         "seeds_by_conf": seeds_by_conf,
         "p_home": p_home,
         "p_neutral": p_neutral,
+        "seeds_final": remaining.empty and bool(len(post[post["game_type"] == "WC"])),
+        "results": [
+            {"home": g.home_team, "away": g.away_team, "home_score": int(g.home_score), "away_score": int(g.away_score)}
+            for g in post_final.itertuples()
+        ],
     }
 
 
@@ -198,11 +235,14 @@ def _records(reg: pd.DataFrame, teams: list[str]) -> dict:
 def lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_week, n_sims=N_SIMS) -> tuple[dict, dict]:
     """Odds for every team at each checkpoint (entering weeks 1..current, plus 'Now'
     if games in the current week have finished), and the latest checkpoint's detail."""
-    reg = schedules[(schedules["season"] == season) & (schedules["game_type"] == "REG")]
-    final = reg["home_score"].notna() & reg["away_score"].notna()
-    checkpoints = [(f"Wk {w}", w) for w in range(1, current_week + 1)]
-    if (final & (reg["week"] >= current_week)).any():
-        checkpoints.append(("Now", None))
+    season_games = schedules[schedules["season"] == season]
+    reg = season_games[season_games["game_type"] == "REG"]
+    final = season_games["home_score"].notna() & season_games["away_score"].notna()
+    kinds = season_games.groupby("week")["game_type"].first()
+    checkpoints = [(ROUND_SHORT.get(kinds[w], f"Wk {w}"), w) for w in kinds.index if w <= current_week]
+    if (final & (season_games["week"] >= current_week)).any():
+        sb_done = (final & (season_games["game_type"] == "SB")).any()
+        checkpoints.append(("Final" if sb_done else "Now", None))
 
     teams = conf_meta.index.tolist()
     results = []
@@ -228,14 +268,22 @@ def lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_wee
     return race, {**latest, "records": records, "label": checkpoints[-1][0]}
 
 
-def _game(home: int, away: int, p_home: np.ndarray, teams: list[str], seeds: dict) -> dict:
+def _game(home: int, away: int, p_home: np.ndarray, teams: list[str], seeds: dict, results: dict) -> dict:
+    """One bracket slot: the model's pre-game odds, and the real result once it's played."""
     p = float(p_home[home, away])
-    return {
+    game = {
         "home": teams[home], "away": teams[away],
         "home_seed": seeds.get(home), "away_seed": seeds.get(away),
         "p_home": round(p, 4),
         "winner": teams[home] if p >= 0.5 else teams[away],
+        "final": False,
     }
+    played = results.get(frozenset((teams[home], teams[away])))
+    if played:
+        scores = {played["home"]: played["home_score"], played["away"]: played["away_score"]}
+        game.update(final=True, home_score=scores[teams[home]], away_score=scores[teams[away]],
+                    winner=max(scores, key=scores.get))
+    return game
 
 
 def project_bracket(latest: dict, conf_meta: pd.DataFrame) -> dict:
@@ -248,6 +296,7 @@ def project_bracket(latest: dict, conf_meta: pd.DataFrame) -> dict:
     div_win_prob = seed_prob[:, :4].sum(axis=1)
     wild_card_prob = seed_prob[:, 4:].sum(axis=1)
 
+    results = {frozenset((r["home"], r["away"])): r for r in latest["results"]}
     conferences, champs = {}, {}
     for conf, sim_seeds in latest["seeds_by_conf"].items():
         in_conf = conf_meta["conf"] == conf
@@ -260,14 +309,16 @@ def project_bracket(latest: dict, conf_meta: pd.DataFrame) -> dict:
         others = [t for t in np.flatnonzero(in_conf.to_numpy()) if t not in winners]
         wild_cards = sorted(others, key=lambda t: -wild_card_prob[t])[:3]
         seeded = sorted(winners, key=lambda t: -proj_wins[t]) + sorted(wild_cards, key=lambda t: -proj_wins[t])
+        if latest["seeds_final"]:
+            seeded = [int(t) for t in sim_seeds[0]]  # the real field, identical in every sim
         seed_of = {int(team): k + 1 for k, team in enumerate(seeded)}
         exact = float((sim_seeds == np.array(seeded)).all(axis=1).mean())
 
-        wild_card = [_game(seeded[hi], seeded[lo], p_home, teams, seed_of) for hi, lo in ((1, 6), (2, 5), (3, 4))]
+        wild_card = [_game(seeded[hi], seeded[lo], p_home, teams, seed_of, results) for hi, lo in ((1, 6), (2, 5), (3, 4))]
         field = sorted([seeded[0]] + [idx[g["winner"]] for g in wild_card], key=seed_of.get)
-        divisional = [_game(field[0], field[3], p_home, teams, seed_of), _game(field[1], field[2], p_home, teams, seed_of)]
+        divisional = [_game(field[0], field[3], p_home, teams, seed_of, results), _game(field[1], field[2], p_home, teams, seed_of, results)]
         finalists = sorted((idx[g["winner"]] for g in divisional), key=seed_of.get)
-        conf_game = _game(finalists[0], finalists[1], p_home, teams, seed_of)
+        conf_game = _game(finalists[0], finalists[1], p_home, teams, seed_of, results)
         champs[conf] = idx[conf_game["winner"]]
 
         conferences[conf] = {
@@ -285,6 +336,12 @@ def project_bracket(latest: dict, conf_meta: pd.DataFrame) -> dict:
 
     afc, nfc = champs["AFC"], champs["NFC"]
     p_afc = float(latest["p_neutral"][afc, nfc])
+    sb = {"afc": teams[afc], "nfc": teams[nfc], "p_afc": round(p_afc, 4),
+          "winner": teams[afc] if p_afc >= 0.5 else teams[nfc], "final": False}
+    played = results.get(frozenset((teams[afc], teams[nfc])))
+    if played:
+        scores = {played["home"]: played["home_score"], played["away"]: played["away_score"]}
+        sb.update(final=True, afc_score=scores[teams[afc]], nfc_score=scores[teams[nfc]], winner=max(scores, key=scores.get))
     afc_seeds = latest["seeds_by_conf"]["AFC"]
     nfc_seeds = latest["seeds_by_conf"]["NFC"]
     afc_exact = (afc_seeds == np.array([idx[s["team"]] for s in conferences["AFC"]["seeds"]])).all(axis=1)
@@ -305,10 +362,7 @@ def project_bracket(latest: dict, conf_meta: pd.DataFrame) -> dict:
         "n_sims": n_sims,
         "exact_bracket_prob": round(float((afc_exact & nfc_exact).mean()), 5),
         "conferences": conferences,
-        "super_bowl": {
-            "afc": teams[afc], "nfc": teams[nfc],
-            "p_afc": round(p_afc, 4),
-            "winner": teams[afc] if p_afc >= 0.5 else teams[nfc],
-        },
+        "phase": "complete" if sb["final"] else "playoffs" if latest["seeds_final"] else "regular",
+        "super_bowl": sb,
         "odds": odds,
     }

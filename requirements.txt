@@ -1,7 +1,9 @@
-nflreadpy>=0.1.0
-pandas>=2.0
-numpy>=1.24
-scikit-learn>=1.3
-matplotlib>=3.7
-joblib>=1.3
+# Upper bounds stop the weekly job from breaking on a major release: the saved models in
+# models/ are pickled scikit-learn objects and may not load under its next major version.
+nflreadpy>=0.1.0,<0.2
+pandas>=2.0,<4
+numpy>=1.24,<3
+scikit-learn>=1.3,<2
+matplotlib>=3.7,<4
+joblib>=1.3,<2
 pyarrow>=14.0

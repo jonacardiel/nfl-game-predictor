@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T13:09:56.493851+00:00",
+  "generated": "2026-12-26T07:59:28.096973+00:00",
   "backtest_by_season": [
     {
       "n_games": 256,
@@ -60,10 +60,33 @@
   ],
   "current_season": 2026,
   "current_season_scorecard": {
-    "games_played": 224,
-    "straight_up_record": "140-82-2",
-    "straight_up_pct": 0.631,
-    "ats_record": "103-114-7",
-    "ats_pct": 0.475
+    "games_played": 228,
+    "straight_up_record": "144-82-2",
+    "straight_up_pct": 0.637,
+    "ats_record": "105-116-7",
+    "ats_pct": 0.475,
+    "splits": {
+      "regular_season": {
+        "games_played": 228,
+        "straight_up_record": "144-82-2",
+        "straight_up_pct": 0.637,
+        "ats_record": "105-116-7",
+        "ats_pct": 0.475
+      },
+      "prime_time": {
+        "games_played": 51,
+        "straight_up_record": "28-23",
+        "straight_up_pct": 0.549,
+        "ats_record": "25-24-2",
+        "ats_pct": 0.51
+      },
+      "playoffs": {
+        "games_played": 0,
+        "straight_up_record": "0-0",
+        "straight_up_pct": null,
+        "ats_record": "0-0",
+        "ats_pct": null
+      }
+    }
   }
 }

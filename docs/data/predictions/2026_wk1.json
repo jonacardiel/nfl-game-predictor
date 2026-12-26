@@ -1,7 +1,8 @@
 {
   "season": 2026,
   "week": 1,
-  "last_updated": "2026-12-22T13:09:56.279097+00:00",
+  "label": "Week 1",
+  "last_updated": "2026-12-26T07:59:27.604590+00:00",
   "games": [
     {
       "game_id": "2026_01_NE_SEA",
@@ -20,6 +21,7 @@
       "home_score": 13.0,
       "away_score": 10.0,
       "final": true,
+      "prime_time": true,
       "detail": {
         "home_off_epa_play": 0.021,
         "away_off_epa_play": 0.118,
@@ -50,6 +52,7 @@
       "home_score": 7.0,
       "away_score": 27.0,
       "final": true,
+      "prime_time": true,
       "detail": {
         "home_off_epa_play": 0.122,
         "away_off_epa_play": 0.066,
@@ -80,6 +83,7 @@
       "home_score": 34.0,
       "away_score": 10.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.035,
         "away_off_epa_play": -0.144,
@@ -110,6 +114,7 @@
       "home_score": 31.0,
       "away_score": 30.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.081,
         "away_off_epa_play": -0.063,
@@ -140,6 +145,7 @@
       "home_score": 20.0,
       "away_score": 13.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.027,
         "away_off_epa_play": -0.01,
@@ -170,6 +176,7 @@
       "home_score": 23.0,
       "away_score": 41.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.058,
         "away_off_epa_play": 0.029,
@@ -200,6 +207,7 @@
       "home_score": 10.0,
       "away_score": 23.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.123,
         "away_off_epa_play": -0.101,
@@ -230,6 +238,7 @@
       "home_score": 33.0,
       "away_score": 27.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.001,
         "away_off_epa_play": -0.005,
@@ -260,6 +269,7 @@
       "home_score": 31.0,
       "away_score": 36.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.012,
         "away_off_epa_play": 0.107,
@@ -290,6 +300,7 @@
       "home_score": 37.0,
       "away_score": 59.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.03,
         "away_off_epa_play": 0.069,
@@ -320,6 +331,7 @@
       "home_score": 24.0,
       "away_score": 22.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.02,
         "away_off_epa_play": 0.015,
@@ -350,6 +362,7 @@
       "home_score": 14.0,
       "away_score": 26.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.012,
         "away_off_epa_play": -0.005,
@@ -380,6 +393,7 @@
       "home_score": 39.0,
       "away_score": 22.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.079,
         "away_off_epa_play": 0.093,
@@ -410,6 +424,7 @@
       "home_score": 27.0,
       "away_score": 13.0,
       "final": true,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.151,
         "away_off_epa_play": -0.005,
@@ -440,6 +455,7 @@
       "home_score": 28.0,
       "away_score": 20.0,
       "final": true,
+      "prime_time": true,
       "detail": {
         "home_off_epa_play": 0.012,
         "away_off_epa_play": 0.077,
@@ -470,6 +486,7 @@
       "home_score": 31.0,
       "away_score": 10.0,
       "final": true,
+      "prime_time": true,
       "detail": {
         "home_off_epa_play": 0.032,
         "away_off_epa_play": 0.042,

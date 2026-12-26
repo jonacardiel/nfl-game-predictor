@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- Bump ?v= on every CSS/JS change so browsers don't pair new HTML with a cached old file. -->
-<link rel="stylesheet" href="style.css?v=2026-12-09.6">
+<link rel="stylesheet" href="style.css?v=2026-12-25.3">
 </head>
 <body>
 
@@ -41,7 +41,7 @@
 
   <section id="bracket-section">
     <div class="section-heading">
-      <h2>Projected Playoff Bracket</h2>
+      <h2 id="bracket-title">Projected Playoff Bracket</h2>
       <span id="bracket-meta" class="muted mono"></span>
     </div>
     <p id="bracket-intro" class="muted bracket-intro"></p>
@@ -50,7 +50,7 @@
 
   <section id="odds-section">
     <h2>Every Team's Odds</h2>
-    <p class="muted">The bracket above is one likely path. This is the full distribution — how often each team reached each round across every simulated season. The dashed line marks the playoff cut in the projected seeding.</p>
+    <p id="odds-intro" class="muted">The bracket above is one likely path. This is the full distribution — how often each team reached each round across every simulated season. The dashed line marks the playoff cut in the projected seeding.</p>
     <div id="odds-grid" class="odds-grid"></div>
   </section>
 
@@ -61,6 +61,6 @@
 
 </main>
 
-<script src="bracket.js?v=2026-12-09.6"></script>
+<script src="bracket.js?v=2026-12-25.3"></script>
 </body>
 </html>

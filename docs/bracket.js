@@ -18,12 +18,14 @@ function heat(p) {
   return `background: rgba(255, 212, 0, ${(Math.min(1, p) * 0.28).toFixed(3)})`;
 }
 
-function teamRow(team, seed, prob, { isOut = false, isBye = false } = {}) {
+function teamRow(team, seed, prob, { isOut = false, isBye = false, score = null } = {}) {
   const color = teamsMeta[team]?.color || "transparent";
   const seedOdds = seed ? odds[team]?.seed_probs?.[seed - 1] : null;
   const title = seedOdds != null ? `${teamsMeta[team]?.name}: ${pct(seedOdds)} chance of being the ${seed} seed` : "";
   let probHtml = `<span class="bk-prob is-bye">BYE</span>`;
-  if (!isBye) {
+  if (score !== null) {
+    probHtml = `<span class="bk-score">${score}</span>`;
+  } else if (!isBye) {
     const cls = isOut ? "" : prob >= 0.6 ? "value-lime" : "value-cyan";
     probHtml = `<span class="bk-prob ${cls}">${Math.round(prob * 100)}%</span>`;
   }
@@ -38,12 +40,15 @@ function teamRow(team, seed, prob, { isOut = false, isBye = false } = {}) {
 }
 
 function gameCard(game) {
-  const label = `${game.home} vs ${game.away}: ${game.home} ${Math.round(game.p_home * 100)}%, ` +
-    `${game.away} ${Math.round((1 - game.p_home) * 100)}%. Projected winner ${game.winner}.`;
+  const label = game.final
+    ? `Final: ${game.home} ${game.home_score}, ${game.away} ${game.away_score}. ${game.winner} advances.`
+    : `${game.home} vs ${game.away}: ${game.home} ${Math.round(game.p_home * 100)}%, ` +
+      `${game.away} ${Math.round((1 - game.p_home) * 100)}%. Projected winner ${game.winner}.`;
   return `
-    <div class="bk-game" role="group" aria-label="${label}">
-      ${teamRow(game.home, game.home_seed, game.p_home, { isOut: game.winner !== game.home })}
-      ${teamRow(game.away, game.away_seed, 1 - game.p_home, { isOut: game.winner !== game.away })}
+    <div class="bk-game${game.final ? " is-final" : ""}" role="group" aria-label="${label}">
+      ${game.final ? `<span class="bk-final-tag">Final</span>` : ""}
+      ${teamRow(game.home, game.home_seed, game.p_home, { isOut: game.winner !== game.home, score: game.final ? game.home_score : null })}
+      ${teamRow(game.away, game.away_seed, 1 - game.p_home, { isOut: game.winner !== game.away, score: game.final ? game.away_score : null })}
     </div>`;
 }
 
@@ -78,18 +83,24 @@ function superBowlBlock(data) {
   const sb = data.super_bowl;
   const seedOf = (conf, team) => data.conferences[conf].seeds.find((s) => s.team === team)?.seed;
   const champ = sb.winner;
-  const label = `Super Bowl: ${sb.afc} ${Math.round(sb.p_afc * 100)}%, ${sb.nfc} ${Math.round((1 - sb.p_afc) * 100)}%.`;
+  const label = sb.final
+    ? `Super Bowl final: ${sb.afc} ${sb.afc_score}, ${sb.nfc} ${sb.nfc_score}. ${champ} wins.`
+    : `Super Bowl: ${sb.afc} ${Math.round(sb.p_afc * 100)}%, ${sb.nfc} ${Math.round((1 - sb.p_afc) * 100)}%.`;
+  const caption = sb.final
+    ? `Super Bowl champion &middot; ${Math.max(sb.afc_score, sb.nfc_score)}–${Math.min(sb.afc_score, sb.nfc_score)}`
+    : `Projected champion &middot; ${pct(odds[champ].super_bowl)} to actually win it`;
   return `
     <div class="sb-block">
       <h3>SUPER BOWL</h3>
-      <div class="bk-game" role="group" aria-label="${label}">
-        ${teamRow(sb.afc, seedOf("AFC", sb.afc), sb.p_afc, { isOut: champ !== sb.afc })}
-        ${teamRow(sb.nfc, seedOf("NFC", sb.nfc), 1 - sb.p_afc, { isOut: champ !== sb.nfc })}
+      <div class="bk-game${sb.final ? " is-final" : ""}" role="group" aria-label="${label}">
+        ${sb.final ? `<span class="bk-final-tag">Final</span>` : ""}
+        ${teamRow(sb.afc, seedOf("AFC", sb.afc), sb.p_afc, { isOut: champ !== sb.afc, score: sb.final ? sb.afc_score : null })}
+        ${teamRow(sb.nfc, seedOf("NFC", sb.nfc), 1 - sb.p_afc, { isOut: champ !== sb.nfc, score: sb.final ? sb.nfc_score : null })}
       </div>
-      <div class="sb-champ" style="--team:${teamsMeta[champ]?.color || "var(--accent)"}">
+      <div class="sb-champ${sb.final ? " is-champion" : ""}" style="--team:${teamsMeta[champ]?.color || "var(--accent)"}">
         <img src="${logoPath(champ)}" alt="">
         <span class="sb-champ-name">${teamsMeta[champ]?.name ?? champ}</span>
-        <span class="sb-champ-odds">Projected champion &middot; ${pct(odds[champ].super_bowl)} to actually win it</span>
+        <span class="sb-champ-odds">${caption}</span>
       </div>
     </div>`;
 }
@@ -100,10 +111,28 @@ function exactLabel(p, nSims) {
 }
 
 function renderIntro(data) {
+  document.getElementById("bracket-meta").textContent = `${data.n_sims.toLocaleString()} sims · as of ${data.as_of}`;
+  const intro = document.getElementById("bracket-intro");
+  if (data.phase !== "regular") {
+    document.getElementById("bracket-title").textContent = data.phase === "complete" ? "Final Playoff Bracket" : "Playoff Bracket";
+    document.getElementById("odds-intro").textContent = data.phase === "complete"
+      ? "How far every team got. The dashed line marks the playoff field."
+      : "Every team's chances from 10,000 simulations of the rest of the bracket, with games already played locked in. The dashed line marks the playoff field.";
+  }
+  if (data.phase === "complete") {
+    intro.innerHTML = `The season is over: these are the real playoff results, scores and all. The ` +
+      `<a href="#odds-section">table below</a> shows how far every team got.`;
+    return;
+  }
+  if (data.phase === "playoffs") {
+    intro.innerHTML = `The playoffs are on. Seeds are final, games already played show their real score, and every ` +
+      `round still to come is the model's favorite advancing. Percentages are each matchup's win probability; the ` +
+      `<a href="#odds-section">odds table</a> below has every remaining team's chances from 10,000 simulations of the rest of the bracket.`;
+    return;
+  }
   const afc = exactLabel(data.conferences.AFC.exact_seeding_prob, data.n_sims);
   const nfc = exactLabel(data.conferences.NFC.exact_seeding_prob, data.n_sims);
-  document.getElementById("bracket-meta").textContent = `${data.n_sims.toLocaleString()} sims · as of ${data.as_of}`;
-  document.getElementById("bracket-intro").innerHTML =
+  intro.innerHTML =
     `The single likeliest bracket: the most likely winner of each division takes seeds 1–4, the likeliest wild cards ` +
     `take 5–7, and in every game the model's favorite advances. Percentages are each matchup's win probability; ` +
     `each team's odds of landing its seed are in the table below. Chance this exact seeding happens: ` +

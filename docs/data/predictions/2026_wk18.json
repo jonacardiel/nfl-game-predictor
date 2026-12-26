@@ -1,7 +1,8 @@
 {
   "season": 2026,
   "week": 18,
-  "last_updated": "2026-12-22T13:09:56.479857+00:00",
+  "label": "Week 18",
+  "last_updated": "2026-12-26T07:59:28.039080+00:00",
   "games": [
     {
       "game_id": "2026_18_LV_KC",
@@ -11,8 +12,8 @@
       "home_color": "#E31837",
       "gameday": "2027-01-10",
       "gametime": "13:00",
-      "win_prob_home": 0.781,
-      "pred_margin_home": 10.248,
+      "win_prob_home": 0.785,
+      "pred_margin_home": 10.38,
       "spread_line": null,
       "ats_pick": "N/A",
       "covers_by": null,
@@ -20,6 +21,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.075,
         "away_off_epa_play": -0.045,
@@ -27,7 +29,7 @@
         "away_def_epa_play": 0.081,
         "home_pace": 62.242,
         "away_pace": 61.431,
-        "home_rest": 7.0,
+        "home_rest": 8.0,
         "away_rest": 7.0,
         "home_trade_activity": 0.0,
         "away_trade_activity": 0.0
@@ -50,6 +52,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.113,
         "away_off_epa_play": -0.027,
@@ -80,6 +83,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.029,
         "away_off_epa_play": -0.075,
@@ -101,8 +105,8 @@
       "home_color": "#FB4F14",
       "gameday": "2027-01-10",
       "gametime": "13:00",
-      "win_prob_home": 0.716,
-      "pred_margin_home": 7.46,
+      "win_prob_home": 0.711,
+      "pred_margin_home": 7.328,
       "spread_line": null,
       "ats_pick": "N/A",
       "covers_by": null,
@@ -110,6 +114,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.01,
         "away_off_epa_play": -0.094,
@@ -118,7 +123,7 @@
         "home_pace": 62.131,
         "away_pace": 61.771,
         "home_rest": 7.0,
-        "away_rest": 7.0,
+        "away_rest": 8.0,
         "home_trade_activity": 0.0,
         "away_trade_activity": 0.0
       }
@@ -140,6 +145,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.059,
         "away_off_epa_play": -0.058,
@@ -161,8 +167,8 @@
       "home_color": "#A71930",
       "gameday": "2027-01-10",
       "gametime": "13:00",
-      "win_prob_home": 0.675,
-      "pred_margin_home": 6.347,
+      "win_prob_home": 0.679,
+      "pred_margin_home": 6.544,
       "spread_line": null,
       "ats_pick": "N/A",
       "covers_by": null,
@@ -170,12 +176,13 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
-        "home_off_epa_play": 0.003,
+        "home_off_epa_play": -0.001,
         "away_off_epa_play": -0.037,
-        "home_def_epa_play": -0.03,
+        "home_def_epa_play": -0.041,
         "away_def_epa_play": 0.09,
-        "home_pace": 64.19,
+        "home_pace": 64.232,
         "away_pace": 60.291,
         "home_rest": 6.0,
         "away_rest": 7.0,
@@ -200,6 +207,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.065,
         "away_off_epa_play": -0.051,
@@ -221,8 +229,8 @@
       "home_color": "#A71930",
       "gameday": "2027-01-10",
       "gametime": "13:00",
-      "win_prob_home": 0.637,
-      "pred_margin_home": 4.839,
+      "win_prob_home": 0.647,
+      "pred_margin_home": 5.169,
       "spread_line": null,
       "ats_pick": "N/A",
       "covers_by": null,
@@ -230,13 +238,14 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.002,
-        "away_off_epa_play": -0.062,
+        "away_off_epa_play": -0.072,
         "home_def_epa_play": 0.027,
-        "away_def_epa_play": 0.039,
+        "away_def_epa_play": 0.034,
         "home_pace": 63.569,
-        "away_pace": 58.297,
+        "away_pace": 58.229,
         "home_rest": 7.0,
         "away_rest": 7.0,
         "home_trade_activity": 0.0,
@@ -260,6 +269,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.063,
         "away_off_epa_play": 0.021,
@@ -290,6 +300,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.005,
         "away_off_epa_play": -0.038,
@@ -320,6 +331,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.038,
         "away_off_epa_play": -0.038,
@@ -350,6 +362,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": 0.049,
         "away_off_epa_play": 0.096,
@@ -380,6 +393,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.075,
         "away_off_epa_play": 0.04,
@@ -401,8 +415,8 @@
       "home_color": "#FFB612",
       "gameday": "2027-01-10",
       "gametime": "13:00",
-      "win_prob_home": 0.425,
-      "pred_margin_home": -1.838,
+      "win_prob_home": 0.431,
+      "pred_margin_home": -1.706,
       "spread_line": null,
       "ats_pick": "N/A",
       "covers_by": null,
@@ -410,6 +424,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.001,
         "away_off_epa_play": 0.104,
@@ -417,7 +432,7 @@
         "away_def_epa_play": 0.121,
         "home_pace": 60.199,
         "away_pace": 64.958,
-        "home_rest": 7.0,
+        "home_rest": 8.0,
         "away_rest": 7.0,
         "home_trade_activity": 0.0,
         "away_trade_activity": 0.0
@@ -431,8 +446,8 @@
       "home_color": "#a5acaf",
       "gameday": "2027-01-10",
       "gametime": "13:00",
-      "win_prob_home": 0.319,
-      "pred_margin_home": -5.39,
+      "win_prob_home": 0.314,
+      "pred_margin_home": -5.521,
       "spread_line": null,
       "ats_pick": "N/A",
       "covers_by": null,
@@ -440,6 +455,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.053,
         "away_off_epa_play": 0.054,
@@ -448,7 +464,7 @@
         "home_pace": 62.176,
         "away_pace": 62.34,
         "home_rest": 7.0,
-        "away_rest": 7.0,
+        "away_rest": 8.0,
         "home_trade_activity": 0.0,
         "away_trade_activity": 0.0
       }
@@ -470,6 +486,7 @@
       "home_score": null,
       "away_score": null,
       "final": false,
+      "prime_time": false,
       "detail": {
         "home_off_epa_play": -0.052,
         "away_off_epa_play": 0.153,

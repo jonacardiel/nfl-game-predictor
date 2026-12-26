@@ -98,9 +98,9 @@ def _resolve_current_season() -> tuple[int, pd.DataFrame]:
     return max(candidates), schedules
 
 
-def _week_status(reg_week_games: pd.DataFrame) -> str:
-    final_count = (reg_week_games["home_score"].notna() & reg_week_games["away_score"].notna()).sum()
-    total = len(reg_week_games)
+def _week_status(week_games: pd.DataFrame) -> str:
+    final_count = (week_games["home_score"].notna() & week_games["away_score"].notna()).sum()
+    total = len(week_games)
     if final_count == 0:
         return "upcoming"
     if final_count == total:
@@ -111,6 +111,7 @@ def _week_status(reg_week_games: pd.DataFrame) -> str:
 def build_week_payload(models: model.Models, season_games: pd.DataFrame, season: int, week: int, team_info: dict) -> dict:
     target = predict_week(models, season_games, season, week)
     target = target.sort_values(["gameday", "gametime"], na_position="last")
+    target["prime_time"] = web.is_prime_time(target["gametime"])
 
     games = []
     for _, row in target.iterrows():
@@ -131,6 +132,7 @@ def build_week_payload(models: model.Models, season_games: pd.DataFrame, season:
             "home_score": _num(row.get("home_score")),
             "away_score": _num(row.get("away_score")),
             "final": bool(pd.notna(row.get("home_score")) and pd.notna(row.get("away_score"))),
+            "prime_time": bool(row["prime_time"]),
             "detail": {
                 "home_off_epa_play": _num(row.get("home_off_epa_play")),
                 "away_off_epa_play": _num(row.get("away_off_epa_play")),
@@ -148,6 +150,7 @@ def build_week_payload(models: model.Models, season_games: pd.DataFrame, season:
     return {
         "season": season,
         "week": week,
+        "label": web.week_label(target, week),
         "last_updated": dt.datetime.now(dt.timezone.utc).isoformat(),
         "games": games,
     }
@@ -222,8 +225,9 @@ def main() -> None:
     team_info = _team_lookup()
     season, schedules = _resolve_current_season()
 
-    reg = schedules[(schedules["season"] == season) & (schedules["game_type"] == "REG")]
-    weeks = sorted(reg["week"].unique().tolist())
+    # Regular season and any playoff rounds already on the schedule (weeks 19-22).
+    season_sched = schedules[schedules["season"] == season]
+    weeks = sorted(season_sched["week"].unique().tolist())
     current_week = web.current_season_week(schedules, season)
     if current_week is None:
         current_week = weeks[-1]
@@ -242,9 +246,9 @@ def main() -> None:
         (WEEKS_DIR / f"{season}_wk{week}.json").write_text(json.dumps(payload, indent=2))
         history = update_history(history, payload)
 
-        week_games_df = reg[reg["week"] == week]
-        week_meta.append({"week": week, "status": _week_status(week_games_df)})
-        print(f"  week {week:>2}: {len(payload['games'])} games ({week_meta[-1]['status']})")
+        week_games_df = season_sched[season_sched["week"] == week]
+        week_meta.append({"week": week, "label": payload["label"], "status": _week_status(week_games_df)})
+        print(f"  {payload['label']:>24}: {len(payload['games'])} games ({week_meta[-1]['status']})")
 
     history_path.write_text(json.dumps(history, indent=2))
 
