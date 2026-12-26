@@ -626,7 +626,7 @@ section h2 {
 .odds-table tr.is-cutline td { border-bottom: 1px dashed var(--accent); }
 .odds-table .muted-cell { color: var(--text-secondary); }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) { /* below this the mirrored bracket's slots get too narrow for a team row */
   .bracket { grid-template-columns: minmax(0, 1fr); }
   .conf-bracket { grid-template-columns: minmax(0, 1fr); }
   .conf-block.is-nfc h3 { text-align: left; }
@@ -768,3 +768,9 @@ section h2 {
 }
 .sb-champ.is-champion { border-top-color: var(--accent); background: linear-gradient(180deg, color-mix(in srgb, var(--team) 22%, var(--bg-surface)), var(--bg-surface)); }
 .sb-champ.is-champion .sb-champ-odds { color: var(--accent); font-weight: 700; }
+
+/* Playoff Picture week picker. */
+.bracket-controls { display: flex; align-items: flex-end; gap: 8px; margin: 4px 0 14px; }
+.bracket-controls[hidden] { display: none; }
+.btn-step { min-width: 40px; height: 38px; padding: 0; font-size: 0.8rem; }
+.bracket.is-refreshing { opacity: 0.45; transition: opacity 0.1s ease; }

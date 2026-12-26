@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated": "2026-12-26T07:59:39.292820+00:00",
+  "generated": "2026-12-26T08:06:54.417017+00:00",
   "teams": {
     "ARI": {
       "name": "Arizona Cardinals",
@@ -1108,5 +1108,75 @@
       "conf_title": 0.0017,
       "super_bowl": 0.0008
     }
-  }
+  },
+  "history": [
+    {
+      "label": "Wk 1",
+      "file": "2026_00.json"
+    },
+    {
+      "label": "Wk 2",
+      "file": "2026_01.json"
+    },
+    {
+      "label": "Wk 3",
+      "file": "2026_02.json"
+    },
+    {
+      "label": "Wk 4",
+      "file": "2026_03.json"
+    },
+    {
+      "label": "Wk 5",
+      "file": "2026_04.json"
+    },
+    {
+      "label": "Wk 6",
+      "file": "2026_05.json"
+    },
+    {
+      "label": "Wk 7",
+      "file": "2026_06.json"
+    },
+    {
+      "label": "Wk 8",
+      "file": "2026_07.json"
+    },
+    {
+      "label": "Wk 9",
+      "file": "2026_08.json"
+    },
+    {
+      "label": "Wk 10",
+      "file": "2026_09.json"
+    },
+    {
+      "label": "Wk 11",
+      "file": "2026_10.json"
+    },
+    {
+      "label": "Wk 12",
+      "file": "2026_11.json"
+    },
+    {
+      "label": "Wk 13",
+      "file": "2026_12.json"
+    },
+    {
+      "label": "Wk 14",
+      "file": "2026_13.json"
+    },
+    {
+      "label": "Wk 15",
+      "file": "2026_14.json"
+    },
+    {
+      "label": "Wk 16",
+      "file": "2026_15.json"
+    },
+    {
+      "label": "Now",
+      "file": "2026_16.json"
+    }
+  ]
 }

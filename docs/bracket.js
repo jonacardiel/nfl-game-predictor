@@ -110,15 +110,28 @@ function exactLabel(p, nSims) {
   return `${(p * 100).toFixed(2)}%`;
 }
 
+// Checkpoint labels from the simulation ("Wk 5", "WC", "Now"...) as the picker shows them.
+// Each checkpoint is the picture entering that week, before its games were played.
+function checkpointName(label) {
+  const week = /^Wk (\d+)$/.exec(label);
+  if (week) return `Before Week ${week[1]}`;
+  const rounds = { WC: "Wild Card round", DIV: "Divisional round", CONF: "Conference games", SB: "Super Bowl" };
+  if (rounds[label]) return `Before the ${rounds[label]}`;
+  return label === "Final" ? "Final" : "Latest results";
+}
+
+const TITLES = { regular: "Projected Playoff Bracket", playoffs: "Playoff Bracket", complete: "Final Playoff Bracket" };
+const ODDS_INTROS = {
+  regular: "The bracket above is one likely path. This is the full distribution — how often each team reached each round across every simulated season. The dashed line marks the playoff cut in the projected seeding.",
+  playoffs: "Every team's chances from 10,000 simulations of the rest of the bracket, with games already played locked in. The dashed line marks the playoff field.",
+  complete: "How far every team got. The dashed line marks the playoff field.",
+};
+
 function renderIntro(data) {
-  document.getElementById("bracket-meta").textContent = `${data.n_sims.toLocaleString()} sims · as of ${data.as_of}`;
+  document.getElementById("bracket-meta").textContent = `${data.n_sims.toLocaleString()} sims · ${checkpointName(data.as_of).toLowerCase()}`;
+  document.getElementById("bracket-title").textContent = TITLES[data.phase] || TITLES.regular;
+  document.getElementById("odds-intro").textContent = ODDS_INTROS[data.phase] || ODDS_INTROS.regular;
   const intro = document.getElementById("bracket-intro");
-  if (data.phase !== "regular") {
-    document.getElementById("bracket-title").textContent = data.phase === "complete" ? "Final Playoff Bracket" : "Playoff Bracket";
-    document.getElementById("odds-intro").textContent = data.phase === "complete"
-      ? "How far every team got. The dashed line marks the playoff field."
-      : "Every team's chances from 10,000 simulations of the rest of the bracket, with games already played locked in. The dashed line marks the playoff field.";
-  }
   if (data.phase === "complete") {
     intro.innerHTML = `The season is over: these are the real playoff results, scores and all. The ` +
       `<a href="#odds-section">table below</a> shows how far every team got.`;
@@ -195,17 +208,57 @@ function oddsTable(conf, data) {
     </div>`;
 }
 
-async function loadBracket() {
-  const res = await fetch("data/bracket.json", { cache: "no-store" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json();
+function renderBracket(data) {
   teamsMeta = data.teams;
   odds = data.odds;
-
   renderIntro(data);
   document.getElementById("bracket").innerHTML =
     confBlock("AFC", data) + superBowlBlock(data) + confBlock("NFC", data);
   document.getElementById("odds-grid").innerHTML = oddsTable("AFC", data) + oddsTable("NFC", data);
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+// The week picker: bracket.json is the latest checkpoint plus the list of every earlier one,
+// each saved as its own file and fetched only when picked.
+function setupPicker(history, latest) {
+  const select = document.getElementById("bracket-week");
+  const prev = document.getElementById("bracket-prev");
+  const next = document.getElementById("bracket-next");
+  const last = history.length - 1;
+  select.innerHTML = history.map((h, i) => `<option value="${i}"${i === last ? " selected" : ""}>${checkpointName(h.label)}</option>`).join("");
+
+  const show = async (i) => {
+    select.value = String(i);
+    prev.disabled = i === 0;
+    next.disabled = i === last;
+    const bracket = document.getElementById("bracket");
+    bracket.classList.add("is-refreshing");
+    try {
+      renderBracket(i === last ? latest : await fetchJson(`data/brackets/${history[i].file}`));
+    } catch (err) {
+      console.error(err);
+      document.getElementById("bracket-intro").textContent = "Couldn't load that week's bracket.";
+    } finally {
+      bracket.classList.remove("is-refreshing");
+    }
+  };
+  select.addEventListener("change", () => show(Number(select.value)));
+  prev.addEventListener("click", () => show(Number(select.value) - 1));
+  next.addEventListener("click", () => show(Number(select.value) + 1));
+  prev.disabled = last === 0;
+  next.disabled = true;
+  document.querySelector(".bracket-controls").hidden = last === 0;
+}
+
+async function loadBracket() {
+  const data = await fetchJson("data/bracket.json");
+  renderBracket(data);
+  if (data.history?.length) setupPicker(data.history, data);
 }
 
 loadBracket().catch((err) => {

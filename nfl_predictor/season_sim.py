@@ -232,9 +232,10 @@ def _records(reg: pd.DataFrame, teams: list[str]) -> dict:
     return records
 
 
-def lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_week, n_sims=N_SIMS) -> tuple[dict, dict]:
+def lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_week, n_sims=N_SIMS) -> tuple[dict, list[dict]]:
     """Odds for every team at each checkpoint (entering weeks 1..current, plus 'Now'
-    if games in the current week have finished), and the latest checkpoint's detail."""
+    if games in the current week have finished), and every checkpoint's full detail,
+    oldest first, each with the records and label as of that checkpoint."""
     season_games = schedules[schedules["season"] == season]
     reg = season_games[season_games["game_type"] == "REG"]
     final = season_games["home_score"].notna() & season_games["away_score"].notna()
@@ -248,7 +249,10 @@ def lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_wee
     results = []
     for i, (label, week) in enumerate(checkpoints):
         rng = np.random.default_rng(season * 100 + i)
-        results.append(_simulate_checkpoint(models, pbp, trades, schedules, conf_meta, season, week, n_sims, rng))
+        result = _simulate_checkpoint(models, pbp, trades, schedules, conf_meta, season, week, n_sims, rng)
+        result["records"] = _records(reg if week is None else reg[reg["week"] < week], teams)
+        result["label"] = label
+        results.append(result)
         top = teams[int(results[-1]["super_bowl"].argmax())]
         print(f"  {label:>5}: favorite {top} ({results[-1]['super_bowl'].max():.1%})")
 
@@ -265,7 +269,7 @@ def lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_wee
             "sos_remaining_rank": None if pd.isna(sos_rank) else int(sos_rank),
         }
     race = {"checkpoints": [label for label, _ in checkpoints], "n_sims": n_sims, "teams": out}
-    return race, {**latest, "records": records, "label": checkpoints[-1][0]}
+    return race, results
 
 
 def _game(home: int, away: int, p_home: np.ndarray, teams: list[str], seeds: dict, results: dict) -> dict:

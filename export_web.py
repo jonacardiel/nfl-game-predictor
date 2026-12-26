@@ -23,6 +23,7 @@ from nfl_predictor.predict_core import load_features_for_season, load_raw_inputs
 DOCS_DIR = Path(__file__).resolve().parent / "docs"
 DATA_DIR = DOCS_DIR / "data"
 WEEKS_DIR = DATA_DIR / "predictions"
+BRACKETS_DIR = DATA_DIR / "brackets"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 WEEKS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -192,8 +193,9 @@ def build_performance_payload(models: model.Models, season_games: pd.DataFrame, 
     }
 
 
-def build_sim_payloads(models: model.Models, season: int, current_week: int, team_info: dict) -> tuple[dict, dict]:
-    """(lombardi race, playoff bracket) — both from the same Monte Carlo run."""
+def build_sim_payloads(models: model.Models, season: int, current_week: int, team_info: dict) -> tuple[dict, list[dict]]:
+    """(lombardi race, the projected playoff bracket at every checkpoint, oldest first),
+    all from the same Monte Carlo run."""
     # Week files above just refreshed the cache, so no need to re-download.
     pbp, schedules, trades = load_raw_inputs(season, refresh=False)
     reg = schedules[(schedules["season"] == season) & (schedules["game_type"] == "REG")]
@@ -204,8 +206,8 @@ def build_sim_payloads(models: model.Models, season: int, current_week: int, tea
         index=season_teams,
     )
 
-    race, latest = season_sim.lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_week)
-    bracket = season_sim.project_bracket(latest, conf_meta)
+    race, checkpoints = season_sim.lombardi_race(models, pbp, trades, schedules, conf_meta, season, current_week)
+    brackets = [season_sim.project_bracket(c, conf_meta) for c in checkpoints]
 
     generated = dt.datetime.now(dt.timezone.utc).isoformat()
     team_meta = {
@@ -216,7 +218,7 @@ def build_sim_payloads(models: model.Models, season: int, current_week: int, tea
         entry.update(team_meta[team])
     return (
         {"season": season, "generated": generated, **race},
-        {"season": season, "generated": generated, "teams": team_meta, **bracket},
+        [{"season": season, "generated": generated, "teams": team_meta, **b} for b in brackets],
     )
 
 
@@ -266,7 +268,7 @@ def main() -> None:
 
     print("Simulating the season (Road to Lombardi + playoff bracket)...")
     try:
-        lombardi, bracket = build_sim_payloads(models, season, int(current_week), team_info)
+        lombardi, brackets = build_sim_payloads(models, season, int(current_week), team_info)
     except Exception:
         # The weekly picks above are the core of the site — don't let the season sim
         # block them from publishing. Keep last week's race/bracket files and flag the
@@ -275,8 +277,16 @@ def main() -> None:
         print("::error title=Season simulation failed::Lombardi race and bracket were not updated; see log.")
         return
     (DATA_DIR / "lombardi.json").write_text(json.dumps(lombardi, indent=2))
-    (DATA_DIR / "bracket.json").write_text(json.dumps(bracket, indent=2))
-    print(f"Wrote {DATA_DIR / 'lombardi.json'} and {DATA_DIR / 'bracket.json'}")
+    # One file per checkpoint for the Playoff Picture's week picker; bracket.json is the
+    # latest one plus the index of the rest, so the page's first load is a single fetch.
+    BRACKETS_DIR.mkdir(exist_ok=True)
+    history = []
+    for i, b in enumerate(brackets):
+        name = f"{season}_{i:02d}.json"
+        (BRACKETS_DIR / name).write_text(json.dumps(b))
+        history.append({"label": b["as_of"], "file": name})
+    (DATA_DIR / "bracket.json").write_text(json.dumps({**brackets[-1], "history": history}, indent=2))
+    print(f"Wrote {DATA_DIR / 'lombardi.json'}, {DATA_DIR / 'bracket.json'} and {len(brackets)} files in {BRACKETS_DIR}")
 
 
 if __name__ == "__main__":
