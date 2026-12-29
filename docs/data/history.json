@@ -13110,6 +13110,11 @@
       "date": "2026-12-26",
       "spread_line": 7.0,
       "win_prob_home": 0.609
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 8.5,
+      "win_prob_home": 0.631
     }
   ],
   "2026_17_LA_TB": [
@@ -13217,6 +13222,11 @@
       "date": "2026-12-26",
       "spread_line": -3.5,
       "win_prob_home": 0.389
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -3.5,
+      "win_prob_home": 0.425
     }
   ],
   "2026_17_WAS_JAX": [
@@ -13324,6 +13334,11 @@
       "date": "2026-12-26",
       "spread_line": 7.5,
       "win_prob_home": 0.723
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 7.0,
+      "win_prob_home": 0.714
     }
   ],
   "2026_17_NO_ATL": [
@@ -13431,6 +13446,11 @@
       "date": "2026-12-26",
       "spread_line": 1.5,
       "win_prob_home": 0.508
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -3.0,
+      "win_prob_home": 0.461
     }
   ],
   "2026_17_NYG_DAL": [
@@ -13538,6 +13558,11 @@
       "date": "2026-12-26",
       "spread_line": 2.5,
       "win_prob_home": 0.597
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 3.0,
+      "win_prob_home": 0.598
     }
   ],
   "2026_17_KC_LAC": [
@@ -13645,6 +13670,11 @@
       "date": "2026-12-26",
       "spread_line": -7.5,
       "win_prob_home": 0.27
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -7.0,
+      "win_prob_home": 0.29
     }
   ],
   "2026_17_MIN_NYJ": [
@@ -13752,6 +13782,11 @@
       "date": "2026-12-26",
       "spread_line": -3.5,
       "win_prob_home": 0.528
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -4.5,
+      "win_prob_home": 0.565
     }
   ],
   "2026_17_IND_CLE": [
@@ -13859,6 +13894,11 @@
       "date": "2026-12-26",
       "spread_line": 6.0,
       "win_prob_home": 0.58
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 4.5,
+      "win_prob_home": 0.59
     }
   ],
   "2026_17_PIT_TEN": [
@@ -13966,6 +14006,11 @@
       "date": "2026-12-26",
       "spread_line": -2.5,
       "win_prob_home": 0.439
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -1.5,
+      "win_prob_home": 0.457
     }
   ],
   "2026_17_BUF_MIA": [
@@ -14073,6 +14118,11 @@
       "date": "2026-12-26",
       "spread_line": -15.5,
       "win_prob_home": 0.234
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -17.5,
+      "win_prob_home": 0.231
     }
   ],
   "2026_17_DEN_NE": [
@@ -14180,6 +14230,11 @@
       "date": "2026-12-26",
       "spread_line": -3.0,
       "win_prob_home": 0.544
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -3.0,
+      "win_prob_home": 0.519
     }
   ],
   "2026_17_SEA_CAR": [
@@ -14287,6 +14342,11 @@
       "date": "2026-12-26",
       "spread_line": -3.5,
       "win_prob_home": 0.5
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -3.0,
+      "win_prob_home": 0.499
     }
   ],
   "2026_17_LV_ARI": [
@@ -14394,6 +14454,11 @@
       "date": "2026-12-26",
       "spread_line": -3.0,
       "win_prob_home": 0.513
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": -5.5,
+      "win_prob_home": 0.481
     }
   ],
   "2026_17_DET_CHI": [
@@ -14500,6 +14565,11 @@
     {
       "date": "2026-12-26",
       "spread_line": 3.5,
+      "win_prob_home": 0.506
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 4.5,
       "win_prob_home": 0.506
     }
   ],
@@ -14608,6 +14678,11 @@
       "date": "2026-12-26",
       "spread_line": 16.5,
       "win_prob_home": 0.824
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 17.5,
+      "win_prob_home": 0.809
     }
   ],
   "2026_17_HOU_GB": [
@@ -14715,6 +14790,11 @@
       "date": "2026-12-26",
       "spread_line": 4.5,
       "win_prob_home": 0.584
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": 3.5,
+      "win_prob_home": 0.583
     }
   ],
   "2026_18_NYJ_BUF": [
@@ -14822,6 +14902,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.734
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.713
     }
   ],
   "2026_18_LV_KC": [
@@ -14929,6 +15014,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.785
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.776
     }
   ],
   "2026_18_TEN_HOU": [
@@ -15036,6 +15126,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.679
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.684
     }
   ],
   "2026_18_CLE_CIN": [
@@ -15143,6 +15238,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.658
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.669
     }
   ],
   "2026_18_LAC_DEN": [
@@ -15250,6 +15350,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.711
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.693
     }
   ],
   "2026_18_PIT_BAL": [
@@ -15357,6 +15462,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.572
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.585
     }
   ],
   "2026_18_JAX_IND": [
@@ -15464,6 +15574,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.314
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.305
     }
   ],
   "2026_18_TB_NO": [
@@ -15571,6 +15686,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.52
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.53
     }
   ],
   "2026_18_DET_GB": [
@@ -15678,6 +15798,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.48
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.485
     }
   ],
   "2026_18_ATL_CAR": [
@@ -15785,6 +15910,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.68
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.693
     }
   ],
   "2026_18_PHI_NYG": [
@@ -15892,6 +16022,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.647
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.639
     }
   ],
   "2026_18_DAL_WAS": [
@@ -15999,6 +16134,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.431
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.452
     }
   ],
   "2026_18_CHI_MIN": [
@@ -16106,6 +16246,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.438
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.436
     }
   ],
   "2026_18_MIA_NE": [
@@ -16213,6 +16358,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.721
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.7
     }
   ],
   "2026_18_SF_ARI": [
@@ -16320,6 +16470,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.203
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.206
     }
   ],
   "2026_18_SEA_LA": [
@@ -16427,6 +16582,11 @@
       "date": "2026-12-26",
       "spread_line": null,
       "win_prob_home": 0.597
+    },
+    {
+      "date": "2026-12-29",
+      "spread_line": null,
+      "win_prob_home": 0.583
     }
   ]
 }

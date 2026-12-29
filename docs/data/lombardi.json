@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated": "2026-12-26T08:06:54.417017+00:00",
+  "generated": "2026-12-29T13:09:12.333607+00:00",
   "checkpoints": [
     "Wk 1",
     "Wk 2",
@@ -18,7 +18,7 @@
     "Wk 14",
     "Wk 15",
     "Wk 16",
-    "Now"
+    "Wk 17"
   ],
   "n_sims": 10000,
   "teams": {
@@ -80,9 +80,9 @@
         0.0,
         0.0
       ],
-      "record": "4-10",
-      "proj_wins": 5.1,
-      "sos_remaining_rank": 14,
+      "record": "4-11",
+      "proj_wins": 4.7,
+      "sos_remaining_rank": 13,
       "name": "Arizona Cardinals",
       "color": "#97233F",
       "colors": [
@@ -149,9 +149,9 @@
         0.0,
         0.0
       ],
-      "record": "4-10",
-      "proj_wins": 5.3,
-      "sos_remaining_rank": 17,
+      "record": "4-11",
+      "proj_wins": 4.8,
+      "sos_remaining_rank": 18,
       "name": "Atlanta Falcons",
       "color": "#A71930",
       "colors": [
@@ -217,8 +217,8 @@
         0.0,
         0.0
       ],
-      "record": "4-9-1",
-      "proj_wins": 6.0,
+      "record": "5-9-1",
+      "proj_wins": 6.4,
       "sos_remaining_rank": 15,
       "name": "Baltimore Ravens",
       "color": "#9E7C0C",
@@ -246,7 +246,7 @@
         0.1504,
         0.1718,
         0.1728,
-        0.1901
+        0.198
       ],
       "playoff": [
         0.8042,
@@ -284,11 +284,11 @@
         0.302,
         0.3301,
         0.3408,
-        0.3744
+        0.3734
       ],
       "record": "13-2",
       "proj_wins": 14.5,
-      "sos_remaining_rank": 32,
+      "sos_remaining_rank": 30,
       "name": "Buffalo Bills",
       "color": "#C60C30",
       "colors": [
@@ -314,7 +314,7 @@
         0.0223,
         0.0277,
         0.0423,
-        0.0418
+        0.0396
       ],
       "playoff": [
         0.1902,
@@ -333,7 +333,7 @@
         0.8867,
         0.9204,
         0.9959,
-        0.9962
+        1.0
       ],
       "conf_title": [
         0.0086,
@@ -352,11 +352,11 @@
         0.0604,
         0.0714,
         0.1004,
-        0.095
+        0.0946
       ],
-      "record": "8-6",
-      "proj_wins": 9.7,
-      "sos_remaining_rank": 13,
+      "record": "9-6",
+      "proj_wins": 10.2,
+      "sos_remaining_rank": 16,
       "name": "Carolina Panthers",
       "color": "#0085CA",
       "colors": [
@@ -383,7 +383,7 @@
         0.0554,
         0.0533,
         0.0482,
-        0.052
+        0.0518
       ],
       "playoff": [
         0.5574,
@@ -421,11 +421,11 @@
         0.1197,
         0.121,
         0.1045,
-        0.1125
+        0.1178
       ],
       "record": "12-3",
       "proj_wins": 13.1,
-      "sos_remaining_rank": 8,
+      "sos_remaining_rank": 12,
       "name": "Chicago Bears",
       "color": "#E64100",
       "colors": [
@@ -450,7 +450,7 @@
         0.0389,
         0.0439,
         0.0332,
-        0.0319
+        0.0406
       ],
       "playoff": [
         0.251,
@@ -469,7 +469,7 @@
         0.9128,
         0.9756,
         0.9452,
-        0.949
+        0.9982
       ],
       "conf_title": [
         0.006,
@@ -488,11 +488,11 @@
         0.0913,
         0.1041,
         0.0807,
-        0.0773
+        0.0946
       ],
-      "record": "9-5",
-      "proj_wins": 10.9,
-      "sos_remaining_rank": 23,
+      "record": "10-5",
+      "proj_wins": 11.3,
+      "sos_remaining_rank": 20,
       "name": "Cincinnati Bengals",
       "color": "#FB4F14",
       "colors": [
@@ -518,7 +518,7 @@
         0.0038,
         0.007,
         0.0052,
-        0.0052
+        0.0048
       ],
       "playoff": [
         0.137,
@@ -537,7 +537,7 @@
         0.4553,
         0.7258,
         0.5106,
-        0.5087
+        0.4994
       ],
       "conf_title": [
         0.0027,
@@ -556,10 +556,10 @@
         0.013,
         0.0211,
         0.0172,
-        0.017
+        0.0133
       ],
-      "record": "8-6",
-      "proj_wins": 9.3,
+      "record": "8-7",
+      "proj_wins": 8.9,
       "sos_remaining_rank": 21,
       "name": "Cleveland Browns",
       "color": "#FF3C00",
@@ -627,9 +627,9 @@
         0.0,
         0.0
       ],
-      "record": "5-9",
-      "proj_wins": 6.6,
-      "sos_remaining_rank": 9,
+      "record": "5-10",
+      "proj_wins": 6.1,
+      "sos_remaining_rank": 22,
       "name": "Dallas Cowboys",
       "color": "#B0B7BC",
       "colors": [
@@ -656,7 +656,7 @@
         0.0285,
         0.0401,
         0.0469,
-        0.0356
+        0.0342
       ],
       "playoff": [
         0.7296,
@@ -694,11 +694,11 @@
         0.0726,
         0.0967,
         0.1168,
-        0.0911
+        0.0902
       ],
       "record": "11-4",
       "proj_wins": 12.2,
-      "sos_remaining_rank": 26,
+      "sos_remaining_rank": 25,
       "name": "Denver Broncos",
       "color": "#FB4F14",
       "colors": [
@@ -724,7 +724,7 @@
         0.0767,
         0.0753,
         0.0714,
-        0.0682
+        0.0793
       ],
       "playoff": [
         0.7481,
@@ -762,11 +762,11 @@
         0.154,
         0.151,
         0.1447,
-        0.1384
+        0.1612
       ],
-      "record": "11-3",
-      "proj_wins": 12.7,
-      "sos_remaining_rank": 10,
+      "record": "12-3",
+      "proj_wins": 13.0,
+      "sos_remaining_rank": 9,
       "name": "Detroit Lions",
       "color": "#0076B6",
       "colors": [
@@ -792,7 +792,7 @@
         0.0089,
         0.0052,
         0.0053,
-        0.0014
+        0.0019
       ],
       "playoff": [
         0.6128,
@@ -811,7 +811,7 @@
         0.3404,
         0.1771,
         0.1737,
-        0.047
+        0.0665
       ],
       "conf_title": [
         0.1043,
@@ -830,11 +830,11 @@
         0.0223,
         0.0112,
         0.0109,
-        0.0029
+        0.0047
       ],
       "record": "8-7",
       "proj_wins": 9.1,
-      "sos_remaining_rank": 3,
+      "sos_remaining_rank": 7,
       "name": "Green Bay Packers",
       "color": "#FFB612",
       "colors": [
@@ -879,7 +879,7 @@
         0.0846,
         0.021,
         0.0004,
-        0.0003
+        0.0037
       ],
       "conf_title": [
         0.0554,
@@ -898,11 +898,11 @@
         0.0066,
         0.0012,
         0.0001,
-        0.0
+        0.0001
       ],
       "record": "6-9",
       "proj_wins": 7.1,
-      "sos_remaining_rank": 25,
+      "sos_remaining_rank": 23,
       "name": "Houston Texans",
       "color": "#A71930",
       "colors": [
@@ -967,9 +967,9 @@
         0.0,
         0.0
       ],
-      "record": "4-10",
-      "proj_wins": 5.1,
-      "sos_remaining_rank": 4,
+      "record": "4-11",
+      "proj_wins": 4.7,
+      "sos_remaining_rank": 2,
       "name": "Indianapolis Colts",
       "color": "#a5acaf",
       "colors": [
@@ -995,7 +995,7 @@
         0.1012,
         0.1119,
         0.1143,
-        0.1093
+        0.1204
       ],
       "playoff": [
         0.7438,
@@ -1033,11 +1033,11 @@
         0.1922,
         0.2198,
         0.224,
-        0.2167
+        0.2242
       ],
-      "record": "10-4",
-      "proj_wins": 12.0,
-      "sos_remaining_rank": 27,
+      "record": "11-4",
+      "proj_wins": 12.4,
+      "sos_remaining_rank": 26,
       "name": "Jacksonville Jaguars",
       "color": "#006778",
       "colors": [
@@ -1064,7 +1064,7 @@
         0.1271,
         0.0908,
         0.0703,
-        0.0721
+        0.0791
       ],
       "playoff": [
         0.5433,
@@ -1083,7 +1083,7 @@
         0.9922,
         0.9869,
         0.975,
-        0.9738
+        0.9992
       ],
       "conf_title": [
         0.0588,
@@ -1102,11 +1102,11 @@
         0.2391,
         0.1715,
         0.1422,
-        0.1448
+        0.1493
       ],
-      "record": "9-5",
-      "proj_wins": 10.9,
-      "sos_remaining_rank": 20,
+      "record": "10-5",
+      "proj_wins": 11.5,
+      "sos_remaining_rank": 31,
       "name": "Kansas City Chiefs",
       "color": "#E31837",
       "colors": [
@@ -1133,7 +1133,7 @@
         0.0304,
         0.0145,
         0.0151,
-        0.0047
+        0.0055
       ],
       "playoff": [
         0.8621,
@@ -1152,7 +1152,7 @@
         0.4502,
         0.2658,
         0.3008,
-        0.0978
+        0.1164
       ],
       "conf_title": [
         0.2846,
@@ -1171,7 +1171,7 @@
         0.0554,
         0.0281,
         0.0279,
-        0.009
+        0.0103
       ],
       "record": "8-7",
       "proj_wins": 9.2,
@@ -1241,9 +1241,9 @@
         0.0,
         0.0
       ],
-      "record": "2-12",
-      "proj_wins": 3.1,
-      "sos_remaining_rank": 11,
+      "record": "3-12",
+      "proj_wins": 3.6,
+      "sos_remaining_rank": 1,
       "name": "Los Angeles Chargers",
       "color": "#007BC7",
       "colors": [
@@ -1289,7 +1289,7 @@
         0.0194,
         0.0054,
         0.0002,
-        0.0001
+        0.0016
       ],
       "conf_title": [
         0.0,
@@ -1310,9 +1310,9 @@
         0.0,
         0.0
       ],
-      "record": "5-9",
-      "proj_wins": 6.2,
-      "sos_remaining_rank": 29,
+      "record": "6-9",
+      "proj_wins": 6.7,
+      "sos_remaining_rank": 19,
       "name": "Las Vegas Raiders",
       "color": "#A5ACAF",
       "colors": [
@@ -1378,9 +1378,9 @@
         0.0,
         0.0
       ],
-      "record": "1-13",
-      "proj_wins": 2.0,
-      "sos_remaining_rank": 12,
+      "record": "1-14",
+      "proj_wins": 1.5,
+      "sos_remaining_rank": 8,
       "name": "Miami Dolphins",
       "color": "#008E97",
       "colors": [
@@ -1407,7 +1407,7 @@
         0.0114,
         0.0137,
         0.0096,
-        0.0104
+        0.0084
       ],
       "playoff": [
         0.1533,
@@ -1426,7 +1426,7 @@
         0.8788,
         0.9768,
         0.9337,
-        0.9645
+        0.9234
       ],
       "conf_title": [
         0.0068,
@@ -1445,11 +1445,11 @@
         0.0355,
         0.0408,
         0.0283,
-        0.0295
+        0.0227
       ],
-      "record": "10-4",
-      "proj_wins": 11.4,
-      "sos_remaining_rank": 18,
+      "record": "10-5",
+      "proj_wins": 10.9,
+      "sos_remaining_rank": 17,
       "name": "Minnesota Vikings",
       "color": "#FFC62F",
       "colors": [
@@ -1475,7 +1475,7 @@
         0.0203,
         0.0111,
         0.0193,
-        0.0191
+        0.0153
       ],
       "playoff": [
         0.8777,
@@ -1494,7 +1494,7 @@
         0.7086,
         0.4775,
         0.7679,
-        0.7741
+        0.6976
       ],
       "conf_title": [
         0.253,
@@ -1513,11 +1513,11 @@
         0.0457,
         0.0268,
         0.0487,
-        0.0495
+        0.034
       ],
-      "record": "8-6",
-      "proj_wins": 9.8,
-      "sos_remaining_rank": 30,
+      "record": "8-7",
+      "proj_wins": 9.2,
+      "sos_remaining_rank": 27,
       "name": "New England Patriots",
       "color": "#C60C30",
       "colors": [
@@ -1583,9 +1583,9 @@
         0.0,
         0.0
       ],
-      "record": "4-10",
-      "proj_wins": 5.6,
-      "sos_remaining_rank": 31,
+      "record": "5-10",
+      "proj_wins": 6.1,
+      "sos_remaining_rank": 24,
       "name": "New Orleans Saints",
       "color": "#D3BC8D",
       "colors": [
@@ -1611,7 +1611,7 @@
         0.0171,
         0.0147,
         0.0216,
-        0.0218
+        0.0163
       ],
       "playoff": [
         0.2662,
@@ -1630,7 +1630,7 @@
         0.8896,
         0.7623,
         0.9582,
-        0.9596
+        0.8907
       ],
       "conf_title": [
         0.0166,
@@ -1649,11 +1649,11 @@
         0.0566,
         0.043,
         0.0572,
-        0.0562
+        0.0474
       ],
-      "record": "8-5-1",
-      "proj_wins": 9.9,
-      "sos_remaining_rank": 19,
+      "record": "8-6-1",
+      "proj_wins": 9.5,
+      "sos_remaining_rank": 28,
       "name": "New York Giants",
       "color": "#A71930",
       "colors": [
@@ -1698,7 +1698,7 @@
         0.0033,
         0.0008,
         0.0005,
-        0.0002
+        0.0024
       ],
       "conf_title": [
         0.0,
@@ -1717,11 +1717,11 @@
         0.0003,
         0.0,
         0.0,
-        0.0
+        0.0001
       ],
-      "record": "5-9",
-      "proj_wins": 6.2,
-      "sos_remaining_rank": 7,
+      "record": "6-9",
+      "proj_wins": 6.8,
+      "sos_remaining_rank": 10,
       "name": "New York Jets",
       "color": "#003F2D",
       "colors": [
@@ -1788,7 +1788,7 @@
       ],
       "record": "4-11",
       "proj_wins": 4.5,
-      "sos_remaining_rank": 1,
+      "sos_remaining_rank": 4,
       "name": "Philadelphia Eagles",
       "color": "#A5ACAF",
       "colors": [
@@ -1814,7 +1814,7 @@
         0.0144,
         0.0108,
         0.0103,
-        0.0106
+        0.0064
       ],
       "playoff": [
         0.5189,
@@ -1833,7 +1833,7 @@
         0.8465,
         0.8086,
         0.8002,
-        0.7938
+        0.7979
       ],
       "conf_title": [
         0.0445,
@@ -1852,11 +1852,11 @@
         0.0363,
         0.0287,
         0.0295,
-        0.0292
+        0.0208
       ],
-      "record": "8-5-1",
-      "proj_wins": 9.9,
-      "sos_remaining_rank": 28,
+      "record": "8-6-1",
+      "proj_wins": 9.5,
+      "sos_remaining_rank": 29,
       "name": "Pittsburgh Steelers",
       "color": "#FFB612",
       "colors": [
@@ -1882,7 +1882,7 @@
         0.0121,
         0.0198,
         0.0238,
-        0.0296
+        0.0367
       ],
       "playoff": [
         0.5981,
@@ -1901,7 +1901,7 @@
         0.3689,
         0.5793,
         0.6025,
-        0.8907
+        0.8937
       ],
       "conf_title": [
         0.0883,
@@ -1920,11 +1920,11 @@
         0.0266,
         0.0437,
         0.0521,
-        0.0669
+        0.0797
       ],
       "record": "10-5",
       "proj_wins": 10.9,
-      "sos_remaining_rank": 2,
+      "sos_remaining_rank": 5,
       "name": "Seattle Seahawks",
       "color": "#69be28",
       "colors": [
@@ -1950,7 +1950,7 @@
         0.275,
         0.2812,
         0.2895,
-        0.2954
+        0.2594
       ],
       "playoff": [
         0.517,
@@ -1988,11 +1988,11 @@
         0.4584,
         0.4722,
         0.472,
-        0.4878
+        0.4553
       ],
-      "record": "13-1",
-      "proj_wins": 15.2,
-      "sos_remaining_rank": 24,
+      "record": "13-2",
+      "proj_wins": 14.6,
+      "sos_remaining_rank": 32,
       "name": "San Francisco 49ers",
       "color": "#B3995D",
       "colors": [
@@ -2037,7 +2037,7 @@
         0.0742,
         0.0787,
         0.0041,
-        0.0038
+        0.0
       ],
       "conf_title": [
         0.0243,
@@ -2056,11 +2056,11 @@
         0.0035,
         0.0036,
         0.0001,
-        0.0001
+        0.0
       ],
-      "record": "5-9",
-      "proj_wins": 6.4,
-      "sos_remaining_rank": 16,
+      "record": "6-9",
+      "proj_wins": 6.9,
+      "sos_remaining_rank": 11,
       "name": "Tampa Bay Buccaneers",
       "color": "#A71930",
       "colors": [
@@ -2126,9 +2126,9 @@
         0.0,
         0.0
       ],
-      "record": "3-11",
-      "proj_wins": 4.2,
-      "sos_remaining_rank": 22,
+      "record": "3-12",
+      "proj_wins": 3.8,
+      "sos_remaining_rank": 14,
       "name": "Tennessee Titans",
       "color": "#4495D2",
       "colors": [
@@ -2154,7 +2154,7 @@
         0.0007,
         0.0031,
         0.0008,
-        0.0008
+        0.0023
       ],
       "playoff": [
         0.1928,
@@ -2173,7 +2173,7 @@
         0.0902,
         0.2098,
         0.0418,
-        0.0404
+        0.1093
       ],
       "conf_title": [
         0.0075,
@@ -2192,11 +2192,11 @@
         0.0036,
         0.0102,
         0.0019,
-        0.0017
+        0.0063
       ],
-      "record": "6-7-1",
-      "proj_wins": 7.7,
-      "sos_remaining_rank": 5,
+      "record": "7-7-1",
+      "proj_wins": 8.2,
+      "sos_remaining_rank": 3,
       "name": "Washington Commanders",
       "color": "#FFB612",
       "colors": [
